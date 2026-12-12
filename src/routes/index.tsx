@@ -1,5 +1,5 @@
 import { component$ } from "@builder.io/qwik";
-import { type DocumentHead } from "@builder.io/qwik-city";
+import { type DocumentHead, useLocation } from "@builder.io/qwik-city";
 import { Contact } from "~/components/contact/contact";
 import { Experience } from "~/components/experience/experience";
 import { Footer } from "~/components/footer/footer";
@@ -9,17 +9,25 @@ import { Projects } from "~/components/projects/projects";
 import { TechStack } from "~/components/tech-stack/tech-stack";
 import { PROFILE } from "~/content/home";
 
-export default component$(() => (
-  <div class="grid-bg min-h-screen">
-    <Header />
-    <Hero />
-    <Projects />
-    <Experience />
-    <TechStack />
-    <Contact />
-    <Footer />
-  </div>
-));
+const prototypes = import.meta.env.DEV ? await import("~/components/prototype/portfolio") : null;
+
+export default component$(() => {
+  const location = useLocation();
+
+  if (prototypes && location.url.searchParams.has("variant")) return <prototypes.PortfolioPrototype />;
+
+  return (
+    <div class="grid-bg min-h-screen">
+      <Header />
+      <Hero />
+      <Projects />
+      <Experience />
+      <TechStack />
+      <Contact />
+      <Footer />
+    </div>
+  );
+});
 
 export const head: DocumentHead = {
   title: PROFILE.name,

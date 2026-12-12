@@ -18,7 +18,7 @@ export const Hero = component$(() => (
       <div>
         <a class="study-button" href="#connect">
           <MailIcon aria-hidden="true" />
-          {CONTACT.emailLabel}
+          {CONTACT.heroLabel}
         </a>
 
         <a href="#resume">

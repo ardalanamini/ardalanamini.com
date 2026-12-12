@@ -29,6 +29,7 @@ export const SECTIONS = {
 
 export const CONTACT = {
   title      : "Get in touch",
+  heroLabel  : "Get in Touch",
   description: "Available for architectural consulting and high-performance software engineering.",
   email      : "ardalanamini22@gmail.com",
   emailLabel : "Say hello",

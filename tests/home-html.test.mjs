@@ -28,6 +28,10 @@ test("the homepage links directly to each section and every fragment has a targe
   const sections = ["resume", "projects", "experience", "tech-stack", "connect"];
   for (const section of sections) assert.ok(links.includes(`#${ section }`), section);
 
+  const contactLink = html.match(/<a [^>]*href="#connect"[^>]*>(.*?)<\/a>/su)?.[1];
+  assert.ok(contactLink);
+  assert.equal(labelText(contactLink), "Get in Touch");
+
   const fragments = links.filter(link => link.startsWith("#"));
   for (const href of fragments) assert.ok(html.includes(` id="${ href.slice(1) }"`), href);
 });

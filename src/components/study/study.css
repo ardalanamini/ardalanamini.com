@@ -192,6 +192,11 @@
       & .study-intro div { gap: 20px; }
       & .study-button { padding-inline: 14px; }
     }
+
+    @media (min-width: 861px) and (max-width: 960px), (max-width: 319px) {
+      & .study-intro div { gap: 14px; font-size: 14px; }
+      & .study-intro .study-button { padding-inline: 12px; }
+    }
   }
 
   @keyframes study-enter {

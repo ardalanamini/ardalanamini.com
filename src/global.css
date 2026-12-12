@@ -1,114 +1,278 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
+@import "./animations.css";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --spacing: 4px;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", monospace;
-
-  --color-accent: #f59e0b; /* Amber/Terminal Gold */
-  --color-bg-dark: #0f1115;
-  --color-surface: #1a1d23;
-  --color-line: #2d333b;
+  --color-paper: #fff8e9;
+  --color-ink: #2e231b;
+  --color-muted: #655143;
+  --color-accent: #ac3716;
+  --color-dot: #d94b17;
+  --color-rule: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  --color-gold: #ffbf4b;
+  --color-crt-line: #91fdad4d;
+  --color-crt-bright: #a2ffb4;
+  --color-crt-gold: #ffcf75;
+  --shadow-case: inset 5px 5px #fff3ce, inset -5px -6px #bd874f, 0 7px #8e6035, 0 10px var(--color-ink);
+  --shadow-glass: 0 -4px #976334, 0 4px #fff0bf, inset 0 0 20px 5px #030e0b;
+  --shadow-key: inset 0 4px #ffe096, inset 0 -4px #e58623, 0 4px #2d1c10;
+  --background-image-room: url("./components/study/room.webp");
+  --background-image-printer: url("./components/resume/printer.webp");
+  --background-image-sunset: linear-gradient(var(--color-paper), transparent 37%), url("./components/contact/sunset.webp");
+  --background-image-guide: url("./components/tech-stack/guide.webp");
+  --background-image-tools: url("./components/tech-stack/books-and-tools.webp");
 }
 
-:root {
-  scroll-behavior: smooth;
+/* Keep the inclusive breakpoints used to position the controls on the artwork. */
+@custom-variant screen (@media screen);
+@custom-variant narrow (@media screen and (max-width: 1050px));
+@custom-variant stacked (@media screen and (max-width: 860px));
+@custom-variant compact-nav (@media screen and (max-width: 760px));
+@custom-variant compact (@media screen and (max-width: 740px));
+@custom-variant phone (@media screen and (max-width: 560px));
+@custom-variant tight-actions {
+  @media (min-width: 861px) and (max-width: 960px), (max-width: 319px) { @slot; }
+}
+@custom-variant no-script (@media screen and (scripting: none));
+@custom-variant hover (&:hover);
+@custom-variant entering {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    &[data-entrance=shown] { @slot; }
+  }
 }
 
 @layer base {
-  body {
-    @apply bg-bg-dark selection:bg-accent font-mono text-gray-300 antialiased selection:text-black;
+  :root { @apply motion-safe:scroll-smooth; }
+  body { @apply bg-paper antialiased selection:bg-gold selection:text-black print:bg-white; }
+
+  @media screen {
+    .study {
+      --header-height: clamp(84px, 11svh, 116px);
+      --page-width: min(87%, 1380px);
+      @apply font-sans text-[16px] leading-normal tracking-[-.018em] text-ink;
+      @apply narrow:[--page-width:90%] compact-nav:[--header-height:76px];
+    }
+    .study :is(a, button) {
+      @apply cursor-pointer hover:text-accent motion-safe:[transition:color_.2s,background-color_.2s,transform_.2s];
+    }
+    .study :focus-visible { @apply outline-3 outline-offset-4 outline-accent; }
+    .study h2 {
+      @apply font-serif text-[clamp(40px,4vw,66px)] leading-none font-bold tracking-[-.05em] phone:text-[min(14vw,40px)];
+    }
+    .study h2 span { @apply text-dot; }
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-mono font-bold tracking-tight text-white;
-  }
-}
-
-.terminal-window {
-  @apply bg-surface border-line overflow-hidden rounded-lg border shadow-2xl;
-}
-
-.terminal-header {
-  @apply bg-line flex items-center gap-2 px-4 py-2;
-}
-
-.dot {
-  @apply h-3 w-3 rounded-full;
-}
-
-.text-code {
-  @apply text-accent font-mono;
-}
-
-.grid-bg {
-  background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-[data-reveal] {
-  --reveal-delay: 0ms;
-  --reveal-duration: 500ms;
-  --reveal-x: 0;
-  --reveal-y: 0;
-  --reveal-scale: 1;
-}
-
-html.reveals-ready [data-reveal] {
-  opacity: 0;
-  transform: translate3d(var(--reveal-x), var(--reveal-y), 0)
-    scale(var(--reveal-scale));
-}
-
-html.reveals-ready [data-reveal][data-revealed] {
-  animation: reveal-once var(--reveal-duration) ease-out var(--reveal-delay)
-    both;
-}
-
-html.reveals-ready [data-reveal="left"] {
-  --reveal-x: -20px;
-}
-
-html.reveals-ready [data-reveal="up"] {
-  --reveal-y: 20px;
-}
-
-html.reveals-ready [data-reveal="scale"] {
-  --reveal-scale: 0.95;
-}
-
-@keyframes reveal-once {
-  from {
-    opacity: 0;
-    transform: translate3d(var(--reveal-x), var(--reveal-y), 0)
-      scale(var(--reveal-scale));
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+  @media print {
+    @page { margin: 12mm; }
+    .study { @apply font-[Arial,sans-serif] text-[9.5pt] leading-[1.2] text-black; }
+    .study :is(button, svg, h2 + p, h2 span) { @apply hidden; }
+    .study h2 { @apply mt-[7pt] mb-[4pt] break-after-avoid border-b font-serif text-[14pt] leading-[normal] font-bold; }
+    .study :is(h3, dt) { @apply font-bold; }
+    .study a { @apply underline; }
+    .study small { @apply text-[length:inherit]; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html.reveals-ready [data-reveal],
-  html.reveals-ready [data-reveal][data-revealed] {
-    opacity: 1;
-    transform: none;
-    animation: none;
+@utility page-width {
+  @apply mx-auto w-(--page-width);
+}
+
+@utility chapter {
+  @media screen {
+    @apply page-width border-t border-rule narrow:wrap-anywhere;
   }
+}
+
+@utility section-description {
+  @apply mt-2.5 max-w-[64ch] text-[15px] text-pretty text-muted;
+}
+
+@utility raised {
+  @apply rounded-[5px] border-2 border-ink text-ink shadow-[0_4px_var(--color-ink)];
+  @apply hover:bg-[#ffcf67] hover:text-ink motion-safe:hover:[transform:translateY(-4px)];
+  @apply active:shadow-[0_1px_var(--color-ink)] motion-safe:active:[transform:translateY(3px)];
+}
+
+@utility primary-button {
+  @apply raised inline-flex min-h-12 items-center gap-2.5 bg-gold px-5 font-semibold phone:px-3.5;
+  & svg { @apply size-5; }
+}
+
+@utility bubble {
+  @apply raised absolute -translate-x-1/2 -translate-y-full bg-[#fffcee] font-mono leading-none font-semibold whitespace-nowrap;
+  @apply motion-safe:origin-bottom focus-visible:bg-[#ffcf67] motion-safe:focus-visible:[--start-opacity:1];
+  @apply motion-safe:focus-visible:[transform:translateY(-4px)];
+  &::after {
+    @apply absolute top-full left-1/2 h-[11px] w-4 -translate-x-1/2 bg-inherit content-[''];
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 75% 35%, 75% 70%, 60% 70%, 60% 100%, 40% 100%, 40% 70%, 25% 70%, 25% 35%, 0 35%);
+  }
+}
+
+@utility room-link {
+  @apply bubble px-[.85em] py-[.7em] text-[clamp(12px,1vw,15px)] tracking-[-.035em] phone:p-[7px] phone:text-[12px];
+  @apply before:absolute before:-inset-[9px];
+  @apply motion-safe:group-data-[entrance=waiting]/room:not-focus-visible:pointer-events-none;
+  @apply motion-safe:group-data-[entrance=waiting]/room:not-focus-visible:opacity-0;
+  @variant motion-safe {
+    @variant group-not-data-[entrance=waiting]/room {
+      @apply animate-hop [animation-delay:var(--stagger)];
+    }
+  }
+}
+
+@utility map-action {
+  @apply bubble flex min-h-11 items-center gap-[7px] px-[13px] text-[clamp(13px,1.1vw,16px)] tracking-[-.04em];
+  @apply phone:gap-1 phone:px-2 phone:text-[12px];
+  @apply motion-safe:data-[entrance=waiting]:not-focus-visible:pointer-events-none;
+  @apply motion-safe:data-[entrance=waiting]:not-focus-visible:opacity-0;
+  & svg { @apply size-[22px] phone:size-[19px]; }
+}
+
+/* Each curl is positioned on the painted mug in its own illustration. */
+@utility steam {
+  @variant motion-safe {
+    &::before {
+      @apply pointer-events-none absolute aspect-[.55] -translate-x-1/2 origin-bottom animate-steam content-[''];
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 40'%3E%3Cpath d='M11 40C14 30 -5 29 6 16C11 10 18 9 12 0C30 13 5 17 11 26Q16 33 11 40Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+  }
+}
+
+@utility sleeping-cat {
+  @variant motion-safe {
+    &::after {
+      content: "z" / "";
+      @apply pointer-events-none absolute top-[66%] left-[65%] animate-nap font-mono;
+      @apply text-[clamp(13px,1.24vw,20px)] leading-[normal] font-bold text-[#ffebaa];
+      text-shadow: 1px 2px var(--color-ink), 1px -1px var(--color-ink), -1px 0 var(--color-ink);
+    }
+  }
+}
+
+@utility perforated {
+  /* Fit whole perforations to each edge, regardless of the text width. */
+  --cutout: transparent 1.8px, black 2.45px;
+  mask:
+    radial-gradient(circle at top, var(--cutout)) 0 0 / 8px 100% round no-repeat,
+    radial-gradient(circle at bottom, var(--cutout)) 0 0 / 8px 100% round no-repeat,
+    radial-gradient(circle at left, var(--cutout)) 0 0 / 100% 8px no-repeat round,
+    radial-gradient(circle at right, var(--cutout)) 0 0 / 100% 8px no-repeat round;
+  @apply mask-intersect;
+}
+
+@utility slide-from-bottom {
+  --below: calc(100% + var(--lift) + 14px);
+  translate: 0 0;
+  transition: translate .36s var(--ease-settle), display .36s allow-discrete, transform .2s, background-color .2s;
+  &[hidden] {
+    @apply pointer-events-none;
+    translate: 0 var(--below);
+    transition: translate .26s cubic-bezier(.55,0,.85,.45), display .26s allow-discrete;
+  }
+  @starting-style {
+    &:not([hidden]) { translate: 0 var(--below); }
+  }
+  &:hover, &:focus-visible { transform: translateY(-4px); }
+  &:active { transform: translateY(2px); }
+}
+
+@custom-variant short-timeline (@media screen and (max-width: 900px));
+@custom-variant split-date (@media screen and (max-width: 640px));
+@custom-variant role-entering {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :where(.group\/role)[data-entrance=shown] & { @slot; }
+  }
+}
+
+@utility role-description {
+  @apply screen:mt-2.5 screen:max-w-[62ch] screen:text-pretty;
+  @apply role-entering:animate-slide role-entering:[animation-delay:calc(var(--stagger)+130ms)];
+}
+
+@utility timeline-trail {
+  &::before {
+    @apply absolute bottom-2.5 w-1 content-[''];
+    @apply top-[calc(var(--marker-size)+12px)] left-[calc(var(--marker-size)/2-2px)];
+    background: repeating-linear-gradient(#c3874d 0 4px, transparent 4px 10px);
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      background: repeating-linear-gradient(#d85a20 0 4px, transparent 4px 10px) top / 100% var(--trail, 0%) no-repeat,
+        repeating-linear-gradient(#c3874d55 0 4px, transparent 4px 10px);
+    }
+  }
+}
+
+@custom-variant stack-crt (@media screen and (max-width: 800px));
+@custom-variant narrow-crt (@media screen and (max-width: 450px));
+@custom-variant crt-on {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :where(.group\/crt):not([data-entrance=waiting]) & { @slot; }
+  }
+}
+
+/* Keep the boot animation on the glass, inside the monitor's fixed bezel. */
+@utility monitor-glass {
+  &::after {
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] content-[''];
+    @apply bg-[repeating-linear-gradient(transparent_0_3px,#071e171c_3px_4px)];
+  }
+  @variant motion-safe {
+    &::before {
+      @apply pointer-events-none absolute inset-0 z-1 rounded-[14px] bg-black opacity-0 content-[''];
+      @apply shadow-[inset_0_0_20px_5px_#030e0b];
+    }
+    @variant group-data-[entrance=waiting]/crt {
+      &:not(:focus-within)::before { @apply pointer-events-auto opacity-100; }
+    }
+    &:focus-within { @apply [--cover-opacity:0] [--beam:transparent]; }
+    @variant group-data-[entrance=shown]/crt {
+      &::before {
+        mask: linear-gradient(black 0 0), linear-gradient(black 0 0) center no-repeat;
+        @apply mask-exclude animate-boot;
+      }
+      &::after { @apply animate-beam; }
+    }
+  }
+}
+
+@custom-variant tiles {
+  @media screen { :where(.guide-grid) & { @slot; } }
+}
+@custom-variant rows {
+  @media screen { :where(.guide-list) & { @slot; } }
+}
+@custom-variant two-column (@media screen and (max-width: 1000px));
+@custom-variant small-guide (@media screen and (max-width: 600px));
+
+@utility guide-icon {
+  @apply before:aspect-square before:bg-guide before:bg-size-[200%_200%];
+  @apply data-[icon=disks]:before:bg-top-right data-[icon=servers]:before:bg-bottom-left data-[icon=lock]:before:bg-bottom-right;
+  &:is([data-icon=books], [data-icon=toolbox])::before {
+    @apply bg-tools bg-size-[216%_108%] bg-position-[3.5%_center] bg-no-repeat;
+  }
+  &[data-icon=toolbox]::before { @apply bg-position-[96.5%_center]; }
+}
+
+@utility layout-button {
+  @apply grid h-11 w-12 place-items-center focus-visible:-outline-offset-5 small-guide:size-[42px];
+  @apply aria-pressed:bg-gold aria-pressed:text-ink;
+}
+
+@utility guide-tile {
+  @apply row-span-3 grid grid-rows-subgrid border-rule px-[clamp(12px,1.8vw,28px)] text-center;
+  @apply before:m-auto before:mb-3 before:w-[min(74%,18svh,172px)];
+  @media (width > 1000px) {
+    @apply not-nth-[3n+1]:border-l nth-[-n+3]:pb-[18px] nth-[n+4]:border-t nth-[n+4]:pt-[18px];
+  }
+  @apply two-column:even:border-l two-column:nth-last-[n+3]:pb-3.5 two-column:nth-[n+3]:border-t;
+  @apply two-column:nth-[n+3]:pt-3.5 small-guide:px-1.5 small-guide:before:w-[min(80%,120px)];
+}
+
+@utility guide-row {
+  @apply flex items-center gap-[2vw] border-t border-rule py-3 before:w-[clamp(68px,6vw,100px)] before:flex-none;
+  @apply two-column:grid two-column:grid-cols-[auto_1fr] two-column:gap-x-5 two-column:gap-y-0.5 two-column:before:row-span-2;
+  @apply small-guide:gap-x-3.5 small-guide:before:w-[min(18vw,70px)];
 }

@@ -1,53 +1,35 @@
 import { component$ } from "@builder.io/qwik";
-import { GithubLink } from "~/components/social-links/github";
-import { LinkedInLink } from "~/components/social-links/linkedin";
-import { TelegramLink } from "~/components/social-links/telegram";
+import { SocialLinks } from "~/components/social-links/social-links";
 import { CONTACT } from "~/content/home";
 import { MailIcon } from "~/icons/mail";
 
 export const Contact = component$(() => (
-  <section id="connect" class="bg-accent text-bg-dark px-6 py-20">
-    <div class="mx-auto max-w-4xl text-center">
-      <h2 class="mb-8 text-5xl font-black tracking-tighter uppercase md:text-7xl">
-        {CONTACT.title[0]}
-        {" "}
-        <br />
-        {" "}
-        {CONTACT.title[1]}
+  <section id="connect" class="print:hidden">
+    <div class="chapter relative z-1 pt-[clamp(44px,8svh,96px)] text-center phone:pt-8">
+      <h2 class="text-[clamp(52px,6.3vw,100px)] phone:text-[min(14vw,54px)]">
+        {CONTACT.title}
+        <span aria-hidden="true">.</span>
       </h2>
 
-      <p class="mb-12 text-lg font-bold opacity-80">
+      <p
+        class="mx-auto mt-[18px] max-w-[45ch] text-[clamp(16px,1.32vw,20px)] text-balance text-muted phone:mt-3
+          phone:text-[15px]"
+      >
         {CONTACT.description}
       </p>
 
-      <div class="flex flex-wrap justify-center gap-6">
-        <a
-          href={`mailto:${ CONTACT.email }`}
-          class="bg-bg-dark flex items-center gap-3 rounded-lg px-10 py-5 font-bold tracking-widest text-white uppercase
-            transition-transform hover:scale-105"
-        >
-          <MailIcon class="h-5 w-5" />
-          {" "}
-          {CONTACT.emailLabel}
-        </a>
-
-        <div class="flex gap-4">
-          <GithubLink
-            wrapperClass="border-bg-dark/40 hover:bg-bg-dark rounded-full border-2 p-5 transition-all hover:text-white"
-            class="h-6 w-6"
-          />
-
-          <LinkedInLink
-            wrapperClass="border-bg-dark/40 hover:bg-bg-dark rounded-full border-2 p-5 transition-all hover:text-white"
-            class="h-6 w-6"
-          />
-
-          <TelegramLink
-            wrapperClass="border-bg-dark/40 hover:bg-bg-dark rounded-full border-2 p-5 transition-all hover:text-white"
-            class="h-6 w-6"
-          />
-        </div>
-      </div>
+      <a class="primary-button mt-6" href={`mailto:${ CONTACT.email }`}>
+        <MailIcon aria-hidden="true" />
+        {CONTACT.emailLabel}
+      </a>
     </div>
+
+    <nav
+      aria-label="Find me online"
+      class="sunset relative mt-[clamp(-104px,-6vw,-42px)] h-[clamp(280px,min(33vw,48svh),620px)] bg-sunset
+        bg-cover bg-position-[center_55%] compact:h-[calc(350px+env(safe-area-inset-bottom))]"
+    >
+      <SocialLinks sunset />
+    </nav>
   </section>
 ));

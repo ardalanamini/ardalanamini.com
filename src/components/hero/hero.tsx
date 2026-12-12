@@ -1,103 +1,79 @@
 import { component$ } from "@builder.io/qwik";
-import { EXPERIENCE_SUMMARY, PROFILE } from "~/content/home";
-import { ActivityIcon } from "~/icons/activity";
-import { revealOnce$ } from "~/integrations/reveal";
-
-const TerminalHeader = component$(() => (
-  <div class="terminal-header">
-    <div class="dot bg-red-400/80" />
-    <div class="dot bg-yellow-300/80" />
-    <div class="dot bg-green-400/80" />
-
-    <div class="ml-2 font-mono text-[10px] tracking-widest text-gray-400 uppercase">
-      bash — 80x24
-    </div>
-  </div>
-));
+import { CONTACT, PROFILE, SECTIONS } from "~/content/home";
+import { ArrowRightIcon } from "~/icons/arrow-right";
+import { MailIcon } from "~/icons/mail";
 
 export const Hero = component$(() => (
-  <section class="px-6 pt-40 pb-20">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-      <div data-reveal="left" onQVisible$={revealOnce$}>
-        <div
-          class="bg-accent/10 border-accent/20 text-accent mb-6 inline-flex items-center gap-2 rounded-full border
-            px-3 py-1 text-[10px] font-bold tracking-widest uppercase"
+  <section
+    class="study-scene page-width grid min-h-[calc(100svh-var(--header-height))] items-center
+      grid-cols-[minmax(min-content,35%)_1fr] gap-x-[2%] pt-10 pb-[max(100px,13svh)] stacked:flex stacked:flex-col
+      stacked:justify-center stacked:gap-10 stacked:pt-6 stacked:pb-16 print:hidden"
+  >
+    <div class="stacked:text-center">
+      <h1
+        class="font-serif text-[clamp(78px,8.8vw,142px)] leading-[.87] font-bold tracking-[-.055em]
+          stacked:text-[min(13vw,94px)]"
+      >
+        <small
+          class="mb-[.55em] block font-mono text-[.23em] leading-[1.4] font-medium tracking-[-.06em]
+            stacked:text-[clamp(18px,3vw,24px)]"
         >
-          <ActivityIcon class="h-3 w-3" />
-          {" "}
-          {PROFILE.availability}
-        </div>
+          Hi, I’m
+        </small>
 
-        <h1 class="mb-6 text-5xl leading-tight font-black md:text-7xl">
-          {PROFILE.headline[0]}
-          {" "}
-          <br />
-          <span class="text-accent">{PROFILE.headline[1]}</span>
-          {" "}
-          {PROFILE.headline[2]}
-        </h1>
+        {" "}
+        {PROFILE.name}
+        <span class="text-dot">.</span>
+      </h1>
 
-        <p class="mb-8 max-w-lg text-lg leading-relaxed text-gray-300">
-          {PROFILE.introduction}
-        </p>
-
-        <div class="flex flex-wrap gap-4">
-          <button
-            onClick$={() => document.querySelector("#connect")?.scrollIntoView()}
-            class="bg-accent text-bg-dark rounded-lg px-8 py-4 text-sm font-bold tracking-widest uppercase
-              transition-colors hover:bg-white"
-          >
-            Contact Me
-          </button>
-        </div>
-      </div>
+      <p
+        class="mt-[26px] mb-8 max-w-[34ch] text-[clamp(16px,1.27vw,20px)] text-pretty text-muted stacked:mx-auto
+          stacked:mt-5 stacked:mb-6 stacked:max-w-[42ch] stacked:text-balance"
+      >
+        {PROFILE.introduction}
+      </p>
 
       <div
-        data-reveal="scale"
-        onQVisible$={revealOnce$}
-        style={{ "--reveal-delay": "200ms" }}
-        class="terminal-window"
+        class="flex flex-wrap items-center gap-7 stacked:justify-center phone:gap-5 tight-actions:gap-3.5
+          tight-actions:text-[14px]"
       >
-        <TerminalHeader />
+        <a class="primary-button tight-actions:px-3" href="#connect">
+          <MailIcon aria-hidden="true" />
+          {CONTACT.heroLabel}
+        </a>
 
-        <div class="p-6 font-mono text-sm leading-relaxed">
-          <div class="mb-2 flex gap-2">
-            <span class="text-green-500">➜</span>
-            <span class="text-blue-400">~</span>
-            <span class="text-white">whoami</span>
-          </div>
-
-          <div class="mb-4 text-gray-300">
-            {PROFILE.biography}
-          </div>
-
-          <div class="mb-2 flex gap-2">
-            <span class="text-green-500">➜</span>
-            <span class="text-blue-400">~</span>
-            <span class="text-white">ls skills/core</span>
-          </div>
-
-          <div class="text-accent mb-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {PROFILE.skills.map(skill => <div key={skill}>• {skill}</div>)}
-          </div>
-
-          <div class="mb-2 flex gap-2">
-            <span class="text-green-500">➜</span>
-            <span class="text-blue-400">~</span>
-            <span class="text-white">uptime</span>
-          </div>
-
-          <div class="text-gray-300">
-            {EXPERIENCE_SUMMARY}
-          </div>
-
-          <div class="mt-4 flex animate-pulse gap-2">
-            <span class="text-green-500">➜</span>
-            <span class="text-blue-400">~</span>
-            <span class="bg-accent h-5 w-2" />
-          </div>
-        </div>
+        <a class="flex min-h-12 items-center gap-2.5 font-semibold" href="#resume">
+          {SECTIONS.resume.title}
+          <ArrowRightIcon class="size-5 rotate-90" aria-hidden="true" />
+        </a>
       </div>
     </div>
+
+    <nav
+      aria-label="Explore my study"
+      class="study-map group/room relative aspect-3/2 bg-paper bg-room bg-contain bg-center bg-no-repeat
+        bg-blend-multiply stacked:w-[min(100%,600px)] phone:w-[104%] [--projects-y:37%] steam sleeping-cat
+        before:bottom-[45.5%] before:left-[35.5%] before:w-[2.3%] before:bg-[#fff3c3]"
+    >
+      <a class="room-link top-(--projects-y) left-[37%] phone:left-[30%]" href="#projects">
+        {SECTIONS.projects.title}
+      </a>
+
+      <a
+        class="room-link top-[16%] left-[67%] phone:top-[min(11%,var(--projects-y)-3em)]
+          [--stagger:120ms]"
+        href="#experience"
+      >
+        {SECTIONS.experience.title}
+      </a>
+
+      <a
+        class="room-link top-[max(52%,var(--projects-y)+3em)] left-[min(84%,100%-4.5em)]
+          [--stagger:240ms]"
+        href="#tech-stack"
+      >
+        {SECTIONS.techStack.title}
+      </a>
+    </nav>
   </section>
 ));

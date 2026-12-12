@@ -20,6 +20,10 @@ function labelText(markup) {
   return markup.replaceAll(/<[^>]+>/gu, "").trim();
 }
 
+function listItemTexts(markup) {
+  return [...markup.matchAll(/<li[^>]*>([^<]+)<\/li>/gu)].map(match => match[1]);
+}
+
 test("the homepage links directly to each section and every fragment has a target", () => {
   const sections = ["resume", "projects", "experience", "tech-stack", "connect"];
   for (const section of sections) assert.ok(links.includes(`#${ section }`), section);
@@ -45,9 +49,8 @@ test("the résumé lists four skills and offers a printable copy with contact li
   assert.ok(button);
   assert.equal(labelText(button), "Print or save PDF");
 
-  const skills = [...resume.matchAll(/<li[^>]*>([^<]+)<\/li>/gu)].map(match => match[1]);
+  const skills = listItemTexts(resume);
   assert.deepEqual(skills, ["Distributed Systems", "API Design", "Database Optimization", "Cloud Native"]);
-
   assert.deepEqual(destinations(resume), destinations(sectionHtml("connect")));
 });
 
@@ -83,7 +86,7 @@ test("the tech stack opens as a grid and offers a list of the same four categori
   const groups = [...stack.matchAll(/<dt[^>]*>(.*?)<\/dt>\s*<dd[^>]*>(.*?)<\/dd>/gsu)];
   assert.deepEqual(groups.map(([, name, items]) => [
     name.replaceAll("&amp;", "&"),
-    [...items.matchAll(/<li[^>]*>([^<]+)<\/li>/gu)].map(match => match[1]),
+    listItemTexts(items),
   ]), [
     ["Languages", ["TypeScript", "Go", "PHP", "C++"]],
     ["Databases & Storage", ["MongoDB", "PostgreSQL", "Redis", "S3"]],

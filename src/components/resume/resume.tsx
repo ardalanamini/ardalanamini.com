@@ -4,7 +4,7 @@ import styles from "./resume.css?inline";
 
 export const Resume = component$(() => {
   useStyles$(styles);
-  const [intro, ...details] = PROFILE.biography.split(PROFILE.name);
+  const [beforeName, ...remainingParts] = PROFILE.biography.split(PROFILE.name);
 
   return (
     <section class="chapter" id="resume">
@@ -21,9 +21,9 @@ export const Resume = component$(() => {
         <h3>{PROFILE.name}</h3>
 
         <p>
-          {intro}
-          {details.length > 0 && <strong>{PROFILE.name}</strong>}
-          {details.join(PROFILE.name)}
+          {beforeName}
+          {remainingParts.length > 0 && <strong>{PROFILE.name}</strong>}
+          {remainingParts.join(PROFILE.name)}
         </p>
 
         <p>{EXPERIENCE_SUMMARY}</p>

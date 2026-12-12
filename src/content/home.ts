@@ -208,5 +208,5 @@ export const EXPERIENCES = [
   },
 ] as const;
 
-export const EXPERIENCE_SUMMARY = `more than 10 years of experience, ${ EXPERIENCES.length } roles,`
-  + ` ${ PROJECTS.length } open-source projects... only 1 motivated software engineer`;
+export const EXPERIENCE_SUMMARY = `More than 10 years of experience, ${ EXPERIENCES.length } roles,`
+  + ` ${ PROJECTS.length } open-source projects... Only one motivated software engineer!`;

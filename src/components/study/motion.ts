@@ -11,11 +11,8 @@ function reveal(entries: IntersectionObserverEntry[]): void {
   const order = new Map<Element | null, number>();
   for (const entry of entries) {
     const item = entry.target;
-    if (!(item instanceof HTMLElement) || item.dataset.entrance === "shown") continue;
-    if (!entry.isIntersecting) {
-      if (entry.boundingClientRect.top > 0) item.dataset.entrance = "waiting";
-      continue;
-    }
+    // A slow script must never hide and replay content the visitor is already reading.
+    if (!entry.isIntersecting || !(item instanceof HTMLElement) || item.dataset.entrance !== "waiting") continue;
     const group = item.parentElement;
     const index = order.get(group) ?? 0;
     order.set(group, index + 1);
@@ -28,13 +25,9 @@ function observeAt(inset: number): IntersectionObserver {
   return new IntersectionObserver(reveal, { rootMargin: `0px 0px -${ inset }px` });
 }
 
-// Keep the trigger reachable after a section link lands on a short screen.
-function observeInSection(section: HTMLElement, target: HTMLElement, inset: number): IntersectionObserver {
+function roomBelowHeading(section: HTMLElement, target: HTMLElement): number {
   const offset = target.getBoundingClientRect().top - section.getBoundingClientRect().top;
-  const available = Math.max(entryInset, globalThis.innerHeight - Math.ceil(offset) - 1);
-  const observer = observeAt(Math.min(inset, available));
-  observer.observe(target);
-  return observer;
+  return Math.max(entryInset, globalThis.innerHeight - Math.ceil(offset) - 1);
 }
 
 export function observeEntrances(root: HTMLElement): () => void {
@@ -45,15 +38,19 @@ export function observeEntrances(root: HTMLElement): () => void {
   const monitor = root.querySelector<HTMLElement>(".crt-case")!;
   const projects = root.querySelector<HTMLElement>("#projects")!;
   const roles = [...root.querySelectorAll<HTMLElement>(".timeline li")];
-  let printer: IntersectionObserver | undefined;
-  let screen: IntersectionObserver | undefined;
+  let printerObserver: IntersectionObserver | undefined;
+  let monitorObserver: IntersectionObserver | undefined;
+  let openingProjects = projects.matches(":target");
 
   // Re-arm below the viewport, well outside the distance any entrance moves.
   const reset = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!(entry.target instanceof HTMLElement)) continue;
+      // The browser may already be scrolling to the original heading before we can adjust the landing.
+      if (openingProjects && entry.target === monitor && projects.style.scrollMarginTop) continue;
       if (entry.boundingClientRect.top >= globalThis.innerHeight) entry.target.dataset.entrance = "waiting";
     }
+    openingProjects = false;
   }, { rootMargin: `${ root.scrollHeight }px 0px 0px` });
 
   const art = root.querySelectorAll<HTMLElement>(".study-scene .study-map, .tech-guide [data-icon], .postmark");
@@ -91,10 +88,18 @@ export function observeEntrances(root: HTMLElement): () => void {
   for (const group of groups) layout.observe(group, { attributeFilter: ["class"] });
 
   const measure = (): void => {
-    printer?.disconnect();
-    screen?.disconnect();
-    printer = observeInSection(resume, printButton, printerInset);
-    screen = observeInSection(projects, monitor, monitor.offsetHeight * monitorFraction);
+    printerObserver?.disconnect();
+    monitorObserver?.disconnect();
+    printerObserver = observeAt(Math.min(printerInset, roomBelowHeading(resume, printButton)));
+    printerObserver.observe(printButton);
+
+    // Land on the monitor when the heading would push the boot beam below the fold.
+    const room = roomBelowHeading(projects, monitor);
+    const short = room < monitor.offsetHeight / 2;
+    const available = short ? globalThis.innerHeight - 1 : room;
+    projects.style.scrollMarginTop = short ? `${ room - available }px` : "";
+    monitorObserver = observeAt(Math.min(monitor.offsetHeight * monitorFraction, available));
+    monitorObserver.observe(monitor);
     trace();
   };
   const resize = new ResizeObserver(measure);
@@ -106,7 +111,8 @@ export function observeEntrances(root: HTMLElement): () => void {
   return () => {
     resize.disconnect();
     layout.disconnect();
-    for (const observer of [items, socials, printer, screen, reset]) observer?.disconnect();
+    projects.style.removeProperty("scroll-margin-top");
+    for (const observer of [items, socials, printerObserver, monitorObserver, reset]) observer?.disconnect();
     globalThis.removeEventListener("resize", measure);
     globalThis.removeEventListener("scroll", trace);
     for (const item of targets) {

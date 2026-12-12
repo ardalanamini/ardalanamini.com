@@ -33,15 +33,17 @@
     @media (prefers-reduced-motion: no-preference) {
       & button svg { transition: rotate .32s var(--settle); }
       & li[data-entrance=waiting] { opacity: 0; }
+      @media (scripting: enabled) {
+        & li:not(:last-child)::before {
+          background: repeating-linear-gradient(#d85a20 0 4px, transparent 4px 10px) top / 100% var(--trail, 0%) no-repeat,
+            repeating-linear-gradient(#c3874d55 0 4px, transparent 4px 10px);
+        }
+      }
       & li[data-entrance=shown] {
         & svg { animation: study-pop .44s var(--spring) var(--stagger) backwards; }
         & > div, & > p { animation: timeline-slide .55s var(--settle) var(--stagger) backwards; }
         & > p { animation-delay: calc(var(--stagger) + 130ms); }
-        &::before {
-          background: repeating-linear-gradient(#d85a20 0 4px, transparent 4px 10px) top / 100% var(--trail) no-repeat,
-            repeating-linear-gradient(#c3874d55 0 4px, transparent 4px 10px);
-          animation: timeline-draw .72s var(--settle) var(--stagger) backwards;
-        }
+        &::before { animation: timeline-draw .72s var(--settle) var(--stagger) backwards; }
       }
     }
     @media (max-width: 900px) {

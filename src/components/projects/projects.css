@@ -157,12 +157,14 @@
           animation: crt-boot .5s steps(9) backwards;
         }
         & .crt-screen::after { animation: crt-beam .25s ease-out; }
+        & .crt-bezel::after { animation: crt-led .6s steps(2) 2; }
+      }
+      & .crt-case:not([data-entrance=waiting]) {
         & article.selected { animation: crt-scan .4s steps(8) backwards; }
         & .crt-directory button[aria-pressed=true] svg {
           transform-origin: 50% 90%;
           animation: study-hop .48s steps(7) backwards;
         }
-        & .crt-bezel::after { animation: crt-led .6s steps(2) 2; }
       }
     }
 

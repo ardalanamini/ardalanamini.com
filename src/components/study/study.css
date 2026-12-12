@@ -139,7 +139,8 @@
       --stagger: 0ms;
       & .study-map :is(a, button) { transform-origin: bottom center; }
       & .study-map :is(a, button):focus-visible { --start-opacity: 1; }
-      & .study-scene .study-map[data-entrance=waiting] a:not(:focus-visible) { opacity: 0; pointer-events: none; }
+      & .study-map[data-entrance=waiting] a:not(:focus-visible),
+      & .study-map :is(a, button)[data-entrance=waiting]:not(:focus-visible) { opacity: 0; pointer-events: none; }
       & .study-scene .study-map:not([data-entrance=waiting]) a { animation: study-hop .48s steps(7) backwards; }
       & .study-scene .study-map a:nth-child(2) { animation-delay: 120ms; }
       & .study-scene .study-map a:nth-child(3) { animation-delay: 240ms; }

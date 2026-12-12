@@ -43,9 +43,9 @@ export function renderHomeMarkdown(): string {
     type    : "root",
     children: [
       heading(1, PROFILE.name),
-      paragraph(PROFILE.availability),
-      heading(2, PROFILE.headline.join(" ")),
       paragraph(PROFILE.introduction),
+      heading(2, SECTIONS.resume.title),
+      paragraph(PROFILE.availability),
       paragraph(PROFILE.biography),
       list(PROFILE.skills),
       paragraph(EXPERIENCE_SUMMARY),
@@ -72,7 +72,7 @@ export function renderHomeMarkdown(): string {
       heading(2, SECTIONS.techStack.title),
       paragraph(SECTIONS.techStack.description),
       ...TECH_STACK.flatMap((stack): RootContent[] => [heading(3, stack.name), list(stack.items)]),
-      heading(2, CONTACT.title.join(" ")),
+      heading(2, CONTACT.title),
       paragraph(CONTACT.description),
       {
         type    : "paragraph",

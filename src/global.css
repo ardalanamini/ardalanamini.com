@@ -4,111 +4,14 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-
-  --color-accent: #f59e0b; /* Amber/Terminal Gold */
-  --color-bg-dark: #0f1115;
-  --color-surface: #1a1d23;
-  --color-line: #2d333b;
 }
 
-:root {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
 }
 
 @layer base {
   body {
-    @apply bg-bg-dark selection:bg-accent font-mono text-gray-300 antialiased selection:text-black;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-mono font-bold tracking-tight text-white;
-  }
-}
-
-.terminal-window {
-  @apply bg-surface border-line overflow-hidden rounded-lg border shadow-2xl;
-}
-
-.terminal-header {
-  @apply bg-line flex items-center gap-2 px-4 py-2;
-}
-
-.dot {
-  @apply h-3 w-3 rounded-full;
-}
-
-.text-code {
-  @apply text-accent font-mono;
-}
-
-.grid-bg {
-  background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-[data-reveal] {
-  --reveal-delay: 0ms;
-  --reveal-duration: 500ms;
-  --reveal-x: 0;
-  --reveal-y: 0;
-  --reveal-scale: 1;
-}
-
-html.reveals-ready [data-reveal] {
-  opacity: 0;
-  transform: translate3d(var(--reveal-x), var(--reveal-y), 0)
-    scale(var(--reveal-scale));
-}
-
-html.reveals-ready [data-reveal][data-revealed] {
-  animation: reveal-once var(--reveal-duration) ease-out var(--reveal-delay)
-    both;
-}
-
-html.reveals-ready [data-reveal="left"] {
-  --reveal-x: -20px;
-}
-
-html.reveals-ready [data-reveal="up"] {
-  --reveal-y: 20px;
-}
-
-html.reveals-ready [data-reveal="scale"] {
-  --reveal-scale: 0.95;
-}
-
-@keyframes reveal-once {
-  from {
-    opacity: 0;
-    transform: translate3d(var(--reveal-x), var(--reveal-y), 0)
-      scale(var(--reveal-scale));
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.reveals-ready [data-reveal],
-  html.reveals-ready [data-reveal][data-revealed] {
-    opacity: 1;
-    transform: none;
-    animation: none;
+    @apply bg-[#fff8e9] antialiased selection:bg-[#ffbf4b] selection:text-black;
   }
 }

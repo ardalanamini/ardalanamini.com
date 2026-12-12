@@ -1,44 +1,19 @@
 import { component$ } from "@builder.io/qwik";
-import { GithubLink } from "~/components/social-links/github";
-import { LinkedInLink } from "~/components/social-links/linkedin";
-import { TelegramLink } from "~/components/social-links/telegram";
-import { CPUIcon } from "~/icons/cpu";
+import { SocialLinks } from "~/components/social-links/social-links";
 
 export const Header = component$(() => (
-  <nav class="border-line bg-bg-dark/80 fixed top-0 right-0 left-0 z-50 border-b px-6 py-4 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl items-center justify-between">
-      <button
-        onClick$={() => window.scrollTo({ top: 0 })}
-        class="group flex cursor-pointer items-center gap-2"
-      >
-        <CPUIcon class="text-accent h-5 w-5 transition-transform group-hover:rotate-12" />
+  <header class="study-header">
+    <a class="study-home" href="#top">
+      <svg width="36" height="36" viewBox="0 0 18 18" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M0 9h2V7h2V5h2V3h2V1h2v2h2v2h1V3h2v4h1v2h2v2h-2v6H2v-6H0Z" />
+        <path fill="#f37435" d="M2 9h2V7h2V5h2V3h2v2h2v2h2v2h2v1h-3V8h-2V6H7v2H5v2H2Z" />
+        <path fill="#ffcf72" d="M4 11h2V9h2V7h2v2h2v2h2v5h-4v-5H7v5H4Z" />
+      </svg>
+      Ardalan’s study
+    </a>
 
-        <span class="font-bold tracking-tighter text-white">
-          ARDALAN_AMINI
-        </span>
-      </button>
-
-      <div class="hidden items-center gap-8 text-[11px] tracking-[0.2em] uppercase md:flex">
-        {["Projects", "Experience", "Tech Stack", "Connect"].map(item => (
-          <button
-            key={item}
-            onClick$={() => {
-              const id = item.toLowerCase().replace(" ", "-");
-
-              document.querySelector(`#${ id }`)?.scrollIntoView();
-            }}
-            class="hover:text-accent cursor-pointer transition-colors"
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-
-      <div class="flex items-center gap-4">
-        <GithubLink class="h-4 w-4" />
-        <LinkedInLink class="h-4 w-4" />
-        <TelegramLink class="h-4 w-4" />
-      </div>
-    </div>
-  </nav>
+    <nav aria-label="Find me online">
+      <SocialLinks />
+    </nav>
+  </header>
 ));

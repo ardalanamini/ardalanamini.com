@@ -1,6 +1,7 @@
 // Throwaway homepage study on /?variant=D through M. How should Ardalan introduce himself? A–C are the first round.
 import { $, component$, useOnWindow, useStyles$ } from "@builder.io/qwik";
 import { useLocation, useNavigate } from "@builder.io/qwik-city";
+import { Study } from "~/components/study/study";
 import { ArrowLeftIcon } from "~/icons/arrow-left";
 import { ArrowRightIcon } from "~/icons/arrow-right";
 import { VariantI } from "./book";
@@ -13,7 +14,6 @@ import { VariantE } from "./orbit";
 import { VariantL } from "./pass";
 import styles from "./portfolio.css?inline";
 import { VariantD } from "./poster";
-import { VariantJ } from "./study";
 import { VariantA, VariantB, VariantC } from "./variants";
 
 const variants = [
@@ -65,7 +65,7 @@ const variants = [
   {
     key : "J",
     name: "Study",
-    page: VariantJ,
+    page: Study,
   },
   {
     key : "K",
@@ -147,10 +147,19 @@ export const PortfolioPrototype = component$(() => {
   const Page = variants[index].page;
 
   return (
-    <div class="prototype" id="top">
-      <a class="skip" href="#content">Skip to content</a>
-      <Page />
-      <PrototypeSwitcher index={index} />
-    </div>
+    <>
+      {key === "J"
+        ? <Page />
+        : (
+            <div class="prototype" id="top">
+              <a class="skip" href="#content">Skip to content</a>
+              <Page />
+            </div>
+          )}
+
+      <div class="prototype">
+        <PrototypeSwitcher index={index} />
+      </div>
+    </>
   );
 });

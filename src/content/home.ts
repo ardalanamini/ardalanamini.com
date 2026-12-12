@@ -2,15 +2,16 @@ export const PROFILE = {
   name           : "Ardalan Amini",
   availability   : "Open for Opportunities",
   careerStartYear: 2016,
-  headline       : ["Engineering", "Resilient", "Systems."],
-  introduction   : "I build the invisible engines that power the modern web.",
-  biography      : "I'm Ardalan Amini, Software Engineer specializing in distributed systems,"
+  introduction   : "I’m a software engineer. I’ve built backends for payroll and payments,"
+    + " and I make open-source tools for other developers.",
+  biography: "I'm Ardalan Amini, Software Engineer specializing in distributed systems,"
     + " high-performance infrastructure,"
     + " and scalable cloud solutions.",
-  skills: ["Distributed_Systems", "API_Design", "Database_Optimization", "Cloud_Native"],
+  skills: ["Distributed Systems", "API Design", "Database Optimization", "Cloud Native"],
 };
 
 export const SECTIONS = {
+  resume  : { title: "Résumé" },
   projects: {
     title      : "Projects",
     description: "Open Source Repositories & Contributions",
@@ -27,10 +28,10 @@ export const SECTIONS = {
 };
 
 export const CONTACT = {
-  title      : ["Establish", "Connection"],
+  title      : "Get in touch",
   description: "Available for architectural consulting and high-performance software engineering.",
   email      : "ardalanamini22@gmail.com",
-  emailLabel : "Send Packet",
+  emailLabel : "Say hello",
 };
 
 export const SOCIAL_LINKS = {
@@ -46,7 +47,7 @@ export const SOCIAL_LINKS = {
     label: "Telegram",
     url  : "https://t.me/ardalanamini",
   },
-};
+} as const;
 
 export const TECH_STACK = [
   {

@@ -15,14 +15,15 @@ test("homepage Markdown preserves experience, skills, and contact details withou
   const markdown = renderHomeMarkdown();
 
   assert.match(markdown, /Open for Opportunities/u);
-  assert.match(markdown, /Engineering Resilient Systems\./u);
+  assert.match(markdown, /I’ve built backends for payroll and payments/u);
+  assert.match(markdown, /## Résumé\n/u);
   assert.match(markdown, /## Experience\n/u);
   assert.match(markdown, /### Xcoins\n/u);
   assert.match(markdown, /Sep 2022 - Nov 2025/u);
   assert.match(markdown, /Jahangostar Pars Raden/u);
   assert.match(markdown, /## Tech Stack\n/u);
   assert.match(markdown, /- C\+\+/u);
-  assert.match(markdown, /\[Send Packet\]\(mailto:ardalanamini22@gmail\.com\)/u);
+  assert.match(markdown, /\[Say hello\]\(mailto:ardalanamini22@gmail\.com\)/u);
   assert.match(markdown, /\[GitHub\]\(https:\/\/github\.com\/ardalanamini\)/u);
   assert.match(markdown, /\[LinkedIn\]\(https:\/\/www\.linkedin\.com\/in\/ardalanamini\/\)/u);
   assert.match(markdown, /\[Telegram\]\(https:\/\/t\.me\/ardalanamini\)/u);

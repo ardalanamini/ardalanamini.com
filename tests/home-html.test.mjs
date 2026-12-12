@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { URL } from "node:url";
+
+const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
+const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/gu)].map(match => match[1]);
+
+test("the homepage links directly to each section and every fragment has a target", () => {
+  const sections = ["resume", "projects", "experience", "tech-stack", "connect"];
+  for (const section of sections) assert.ok(links.includes(`#${ section }`), section);
+
+  const fragments = links.filter(link => link.startsWith("#"));
+  for (const href of fragments) assert.ok(html.includes(` id="${ href.slice(1) }"`), href);
+});
+
+test("the homepage preserves the email, social profiles and project repositories", () => {
+  const destinations = [
+    "mailto:ardalanamini22@gmail.com",
+    "https://github.com/ardalanamini",
+    "https://www.linkedin.com/in/ardalanamini/",
+    "https://t.me/ardalanamini",
+    "https://github.com/foxifyjs/foxify",
+    "https://github.com/ardalanamini/node-kutt",
+    "https://github.com/ardalanamini/auto-changelog",
+    "https://github.com/ardalanamini/prototyped.js",
+  ];
+
+  for (const url of destinations) assert.ok(links.includes(url), url);
+});

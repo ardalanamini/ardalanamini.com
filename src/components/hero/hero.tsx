@@ -1,103 +1,37 @@
 import { component$ } from "@builder.io/qwik";
-import { EXPERIENCE_SUMMARY, PROFILE } from "~/content/home";
-import { ActivityIcon } from "~/icons/activity";
-import { revealOnce$ } from "~/integrations/reveal";
-
-const TerminalHeader = component$(() => (
-  <div class="terminal-header">
-    <div class="dot bg-red-400/80" />
-    <div class="dot bg-yellow-300/80" />
-    <div class="dot bg-green-400/80" />
-
-    <div class="ml-2 font-mono text-[10px] tracking-widest text-gray-400 uppercase">
-      bash — 80x24
-    </div>
-  </div>
-));
+import { CONTACT, PROFILE, SECTIONS } from "~/content/home";
+import { ArrowRightIcon } from "~/icons/arrow-right";
+import { MailIcon } from "~/icons/mail";
 
 export const Hero = component$(() => (
-  <section class="px-6 pt-40 pb-20">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-      <div data-reveal="left" onQVisible$={revealOnce$}>
-        <div
-          class="bg-accent/10 border-accent/20 text-accent mb-6 inline-flex items-center gap-2 rounded-full border
-            px-3 py-1 text-[10px] font-bold tracking-widest uppercase"
-        >
-          <ActivityIcon class="h-3 w-3" />
-          {" "}
-          {PROFILE.availability}
-        </div>
+  <section class="study-scene">
+    <div class="study-intro">
+      <h1>
+        <small>Hi, I’m</small>
+        {" "}
+        {PROFILE.name}
+        <span>.</span>
+      </h1>
 
-        <h1 class="mb-6 text-5xl leading-tight font-black md:text-7xl">
-          {PROFILE.headline[0]}
-          {" "}
-          <br />
-          <span class="text-accent">{PROFILE.headline[1]}</span>
-          {" "}
-          {PROFILE.headline[2]}
-        </h1>
+      <p>{PROFILE.introduction}</p>
 
-        <p class="mb-8 max-w-lg text-lg leading-relaxed text-gray-300">
-          {PROFILE.introduction}
-        </p>
+      <div>
+        <a class="study-button" href="#connect">
+          <MailIcon aria-hidden="true" />
+          {CONTACT.emailLabel}
+        </a>
 
-        <div class="flex flex-wrap gap-4">
-          <button
-            onClick$={() => document.querySelector("#connect")?.scrollIntoView()}
-            class="bg-accent text-bg-dark rounded-lg px-8 py-4 text-sm font-bold tracking-widest uppercase
-              transition-colors hover:bg-white"
-          >
-            Contact Me
-          </button>
-        </div>
-      </div>
-
-      <div
-        data-reveal="scale"
-        onQVisible$={revealOnce$}
-        style={{ "--reveal-delay": "200ms" }}
-        class="terminal-window"
-      >
-        <TerminalHeader />
-
-        <div class="p-6 font-mono text-sm leading-relaxed">
-          <div class="mb-2 flex gap-2">
-            <span class="text-green-500">➜</span>
-            <span class="text-blue-400">~</span>
-            <span class="text-white">whoami</span>
-          </div>
-
-          <div class="mb-4 text-gray-300">
-            {PROFILE.biography}
-          </div>
-
-          <div class="mb-2 flex gap-2">
-            <span class="text-green-500">➜</span>
-            <span class="text-blue-400">~</span>
-            <span class="text-white">ls skills/core</span>
-          </div>
-
-          <div class="text-accent mb-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {PROFILE.skills.map(skill => <div key={skill}>• {skill}</div>)}
-          </div>
-
-          <div class="mb-2 flex gap-2">
-            <span class="text-green-500">➜</span>
-            <span class="text-blue-400">~</span>
-            <span class="text-white">uptime</span>
-          </div>
-
-          <div class="text-gray-300">
-            {EXPERIENCE_SUMMARY}
-          </div>
-
-          <div class="mt-4 flex animate-pulse gap-2">
-            <span class="text-green-500">➜</span>
-            <span class="text-blue-400">~</span>
-            <span class="bg-accent h-5 w-2" />
-          </div>
-        </div>
+        <a href="#resume">
+          {SECTIONS.resume.title}
+          <ArrowRightIcon class="down" aria-hidden="true" />
+        </a>
       </div>
     </div>
+
+    <nav class="study-map" aria-label="Explore my study">
+      <a href="#projects">{SECTIONS.projects.title}</a>
+      <a href="#experience">{SECTIONS.experience.title}</a>
+      <a href="#tech-stack">{SECTIONS.techStack.title}</a>
+    </nav>
   </section>
 ));

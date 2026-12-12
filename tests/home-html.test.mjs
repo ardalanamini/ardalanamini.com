@@ -6,6 +6,12 @@ import { URL } from "node:url";
 const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/gu)].map(match => match[1]);
 
+function sectionHtml(id) {
+  const section = html.match(new RegExp(`<section [^>]*id="${ id }"[^>]*>(.*?)</section>`, "su"))?.[1];
+  assert.ok(section, `Missing homepage section #${ id }`);
+  return section;
+}
+
 test("the homepage links directly to each section and every fragment has a target", () => {
   const sections = ["resume", "projects", "experience", "tech-stack", "connect"];
   for (const section of sections) assert.ok(links.includes(`#${ section }`), section);
@@ -30,8 +36,7 @@ test("the homepage preserves the email, social profiles and project repositories
 });
 
 test("the project browser offers search and opens Foxify by default", () => {
-  const projects = html.match(/<section [^>]*id="projects"[^>]*>(.*?)<\/section>/su)?.[1];
-  assert.ok(projects);
+  const projects = sectionHtml("projects");
   assert.match(projects, /<input [^>]*type="search"/u);
 
   const folders = [...projects.matchAll(/<button [^>]*aria-pressed="(true|false)"[^>]*>(.*?)<\/button>/gsu)];
@@ -44,8 +49,7 @@ test("the project browser offers search and opens Foxify by default", () => {
 });
 
 test("the experience timeline lists all roles newest first and offers a sort control", () => {
-  const timeline = html.match(/<section [^>]*id="experience"[^>]*>(.*?)<\/section>/su)?.[1];
-  assert.ok(timeline);
+  const timeline = sectionHtml("experience");
   assert.match(timeline, /<button [^>]*aria-live="polite"[^>]*>.*?Newest first.*?<\/button>/su);
 
   const companies = [...timeline.matchAll(/<h3[^>]*>([^<]+)<\/h3>/gu)].map(match => match[1]);
@@ -53,10 +57,12 @@ test("the experience timeline lists all roles newest first and offers a sort con
 });
 
 test("the tech stack opens as a grid and offers a list of the same four categories", () => {
-  const stack = html.match(/<section [^>]*id="tech-stack"[^>]*>(.*?)<\/section>/su)?.[1];
-  assert.ok(stack);
+  const stack = sectionHtml("tech-stack");
   assert.match(stack, /<button (?=[^>]*aria-pressed="true")[^>]*aria-label="Grid"/u);
   assert.match(stack, /<button (?=[^>]*aria-pressed="false")[^>]*aria-label="List"/u);
+
+  const icons = [...stack.matchAll(/data-icon="([^"]+)"/gu)].map(match => match[1]);
+  assert.deepEqual(icons, ["typewriter", "disks", "servers", "lock"]);
 
   const groups = [...stack.matchAll(/<dt[^>]*>(.*?)<\/dt>\s*<dd[^>]*>(.*?)<\/dd>/gsu)];
   assert.deepEqual(groups.map(([, name, items]) => [

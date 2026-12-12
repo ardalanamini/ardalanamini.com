@@ -4,7 +4,7 @@ import styles from "./tech-stack.css?inline";
 
 export const TechStack = component$(() => {
   useStyles$(styles);
-  const compact = useSignal(false);
+  const listView = useSignal(false);
 
   return (
     <section class="chapter tech-guide" id="tech-stack">
@@ -20,9 +20,9 @@ export const TechStack = component$(() => {
           <button
             type="button"
             aria-label="Grid"
-            aria-pressed={!compact.value}
+            aria-pressed={!listView.value}
             onClick$={() => {
-              compact.value = false;
+              listView.value = false;
             }}
           >
             <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -33,9 +33,9 @@ export const TechStack = component$(() => {
           <button
             type="button"
             aria-label="List"
-            aria-pressed={compact.value}
+            aria-pressed={listView.value}
             onClick$={() => {
-              compact.value = true;
+              listView.value = true;
             }}
           >
             <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -45,7 +45,7 @@ export const TechStack = component$(() => {
         </div>
       </div>
 
-      <dl class={compact.value ? "guide-list" : "guide-grid"}>
+      <dl class={listView.value ? "guide-list" : "guide-grid"}>
         {TECH_STACK.map(group => (
           <div key={group.name} data-icon={group.icon}>
             <dt>{group.name}</dt>

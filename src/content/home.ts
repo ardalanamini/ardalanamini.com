@@ -207,3 +207,6 @@ export const EXPERIENCES = [
     achievements: ["Laravel", "MariaDB", "React.js", "Redis", "Docker"],
   },
 ] as const;
+
+export const EXPERIENCE_SUMMARY = `more than 10 years of experience, ${ EXPERIENCES.length } roles,`
+  + ` ${ PROJECTS.length } open-source projects... only 1 motivated software engineer`;

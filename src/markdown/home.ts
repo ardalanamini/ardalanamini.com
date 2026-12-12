@@ -3,6 +3,7 @@ import { toMarkdown } from "mdast-util-to-markdown";
 import {
   CONTACT,
   EXPERIENCES,
+  EXPERIENCE_SUMMARY,
   PROFILE,
   PROJECTS,
   SECTIONS,
@@ -46,6 +47,7 @@ export function renderHomeMarkdown(): string {
       heading(2, SECTIONS.resume.title),
       paragraph(PROFILE.availability),
       paragraph(PROFILE.biography),
+      paragraph(EXPERIENCE_SUMMARY),
       list(PROFILE.skills),
       heading(2, SECTIONS.projects.title),
       paragraph(SECTIONS.projects.description),

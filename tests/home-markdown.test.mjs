@@ -19,6 +19,7 @@ test("homepage Markdown preserves experience, skills, and contact details withou
   assert.match(markdown, /Open for Opportunities/u);
   assert.match(markdown, /I’ve built backends for payroll and payments/u);
   assert.match(markdown, /## Résumé\n/u);
+  assert.match(markdown, /5 open-source projects\.\.\. only 1 motivated software engineer\n\n- Backend architecture/u);
   assert.match(markdown, /## Experience\n/u);
   assert.match(markdown, /### XCoins\n/u);
   assert.match(markdown, /Sep 2022 – Nov 2026 · Full-time · Remote · Malta/u);

@@ -75,3 +75,14 @@ test("the tech stack opens as a grid and offers a list of the same four categori
     ["Security", ["OAuth2", "JWT", "TLS/SSL", "Pen-testing"]],
   ]);
 });
+
+test("Get in touch offers Say hello by email and three labeled social links", () => {
+  const contact = sectionHtml("connect");
+  const actions = [...contact.matchAll(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gsu)];
+  assert.deepEqual(actions.map(([, href, label]) => [label.replaceAll(/<[^>]+>/gu, "").trim(), href]), [
+    ["Say hello", "mailto:ardalanamini22@gmail.com"],
+    ["GitHub", "https://github.com/ardalanamini"],
+    ["LinkedIn", "https://www.linkedin.com/in/ardalanamini/"],
+    ["Telegram", "https://t.me/ardalanamini"],
+  ]);
+});

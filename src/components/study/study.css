@@ -8,16 +8,16 @@
     --serif: Georgia, "Times New Roman", serif;
     --mono: "JetBrains Mono", monospace;
     --header-height: clamp(84px, 11svh, 116px);
-    width: min(87%, 1380px);
-    margin-inline: auto;
+    --page-width: min(87%, 1380px);
     color: var(--ink);
     font: 16px/1.5 "Inter", "Helvetica Neue", Arial, sans-serif;
     letter-spacing: -.018em;
 
+    & :is(.study-header, .study-scene, .chapter, footer) { width: var(--page-width); margin-inline: auto; }
     & :is(a, button) { cursor: pointer; }
     & :is(a, button):hover { color: var(--accent); }
     & :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-    & .skip { position: fixed; top: -100px; z-index: 1; background: var(--paper); padding: 12px; }
+    & .skip { position: fixed; top: -100px; left: calc((100% - var(--page-width)) / 2); z-index: 1; background: var(--paper); padding: 12px; }
     & .skip:focus { top: 8px; }
     & .down { rotate: 90deg; }
     & .diagonal path { transform-origin: center; rotate: -45deg; }
@@ -68,9 +68,9 @@
     }
     & .study-button:active, & .study-map a:active { box-shadow: 0 1px var(--ink); }
 
-    & .study-map {
+    & .study-map { position: relative; }
+    & .study-scene .study-map {
       --projects-y: 37%;
-      position: relative;
       aspect-ratio: 3 / 2;
       background: var(--paper) url(./room.webp) center / contain no-repeat;
       background-blend-mode: multiply;
@@ -84,7 +84,7 @@
       padding: .7em .85em;
       white-space: nowrap;
     }
-    & .study-map a::before {
+    & .study-map > a::before {
       content: "";
       position: absolute;
       inset: -9px;
@@ -125,13 +125,15 @@
     & .resume-links { display: flex; flex-wrap: wrap; column-gap: 22px; margin-block: 12px 20px; }
     & .resume-links a { padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
 
-    & #connect, & footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    & #connect h2 a { display: inline-flex; align-items: center; gap: .24em; font-size: clamp(42px, 6vw, 104px); letter-spacing: -.05em; }
-    & #connect .social-links { gap: 0; }
-    & #connect .social-links a { width: 48px; justify-content: center; }
-    & #connect .social-links svg { width: 28px; height: 28px; }
-    & #connect .social-links span { display: none; }
-    & footer { border-top: 1px solid var(--rule); padding-block: 28px; color: var(--muted); font: 13px var(--mono); }
+    & footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 28px;
+      color: var(--muted);
+      font: 13px var(--mono);
+    }
     & footer a { padding-block: 14px; white-space: nowrap; }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -142,7 +144,7 @@
     }
 
     @media (max-width: 1050px) {
-      width: 90%;
+      --page-width: 90%;
       & .chapter { grid-template-columns: 100%; row-gap: 36px; overflow-wrap: anywhere; }
       & h2 + p { width: auto; }
     }
@@ -154,16 +156,15 @@
       & .study-intro small { font-size: clamp(18px, 3vw, 24px); }
       & .study-intro p { max-width: 42ch; margin: 20px auto 24px; text-wrap: balance; }
       & .study-intro div { justify-content: center; }
-      & .study-map { width: min(100%, 600px); }
+      & .study-scene .study-map { width: min(100%, 600px); }
     }
 
     @media (max-width: 760px) {
       --header-height: 76px;
-      & .social-links { gap: 0; }
-      & .social-links a { width: 44px; justify-content: center; }
-      & .social-links span { display: none; }
-      & #connect, & footer { flex-direction: column; align-items: start; gap: 12px; }
-      & footer { font-size: 11px; }
+      & .study-header .social-links { gap: 0; }
+      & .study-header .social-links a { width: 44px; justify-content: center; }
+      & .study-header .social-links span { display: none; }
+      & footer { flex-direction: column; align-items: start; gap: 12px; font-size: 11px; }
     }
 
     @media (max-width: 560px) {
@@ -171,8 +172,8 @@
       & .study-home svg { width: 30px; }
       & h2 { font-size: min(14vw, 40px); }
       & .resume-links a:first-child { width: 100%; }
-      & .study-map { width: 104%; }
-      & .study-map a { font-size: 12px; padding: 7px; }
+      & .study-scene .study-map { width: 104%; }
+      & .study-map > a { font-size: 12px; padding: 7px; }
       & .study-map a[href="#experience"] { top: min(11%, var(--projects-y) - 3em); }
       & .study-map a[href="#projects"] { left: 30%; }
       & .study-intro div { gap: 20px; }

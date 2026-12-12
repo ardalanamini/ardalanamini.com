@@ -1,21 +1,31 @@
-import { component$ } from "@builder.io/qwik";
+import { component$, useStyles$ } from "@builder.io/qwik";
 import { SocialLinks } from "~/components/social-links/social-links";
 import { CONTACT } from "~/content/home";
-import { ArrowRightIcon } from "~/icons/arrow-right";
+import { MailIcon } from "~/icons/mail";
+import styles from "./contact.css?inline";
 
-export const Contact = component$(() => (
-  <section class="chapter" id="connect">
-    <div>
-      <h2>
-        <a href={`mailto:${ CONTACT.email }`}>
+export const Contact = component$(() => {
+  useStyles$(styles);
+
+  return (
+    <section id="connect">
+      <div class="chapter">
+        <h2>
           {CONTACT.title}
-          <ArrowRightIcon class="diagonal" aria-hidden="true" />
+          <span aria-hidden="true">.</span>
+        </h2>
+
+        <p>{CONTACT.description}</p>
+
+        <a class="study-button" href={`mailto:${ CONTACT.email }`}>
+          <MailIcon aria-hidden="true" />
+          {CONTACT.emailLabel}
         </a>
-      </h2>
+      </div>
 
-      <p>{CONTACT.description}</p>
-    </div>
-
-    <SocialLinks />
-  </section>
-));
+      <nav class="study-map sunset" aria-label="Find me online">
+        <SocialLinks />
+      </nav>
+    </section>
+  );
+});

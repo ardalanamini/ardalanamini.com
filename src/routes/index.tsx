@@ -1,17 +1,7 @@
-import { component$ } from "@builder.io/qwik";
-import { type DocumentHead, useLocation } from "@builder.io/qwik-city";
-import { Study } from "~/components/study/study";
+import type { DocumentHead } from "@builder.io/qwik-city";
 import { PROFILE } from "~/content/home";
 
-const prototypes = import.meta.env.DEV ? await import("~/components/prototype/portfolio") : null;
-
-export default component$(() => {
-  const location = useLocation();
-
-  if (prototypes && location.url.searchParams.has("variant")) return <prototypes.PortfolioPrototype />;
-
-  return <Study />;
-});
+export { Study as default } from "~/components/study/study";
 
 export const head: DocumentHead = {
   title: PROFILE.name,

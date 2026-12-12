@@ -1,8 +1,7 @@
 export const PROFILE = {
-  name           : "Ardalan Amini",
-  availability   : "Open for Opportunities",
-  careerStartYear: 2016,
-  introduction   : "I’m a senior software engineer and team lead. I’ve built backends for payroll and payments."
+  name        : "Ardalan Amini",
+  availability: "Open for Opportunities",
+  introduction: "I’m a senior software engineer and team lead. I’ve built backends for payroll and payments."
     + " My open-source projects range from a Node.js framework to a Git review app.",
   biography: "I’m Ardalan Amini, a senior software engineer with over 10 years of experience building"
     + " web applications and more than four years leading teams. I focus on software that’s easy to maintain"
@@ -84,22 +83,22 @@ export const TECH_STACK = [
   },
 ] as const;
 
-export const REPOSITORIES = {
-  changelog: {
+export const PROJECTS = [
+  {
     title      : "GitHub Automatic Changelog",
     description: "Turn commit messages into a changelog with a GitHub Action you can customize.",
     tech       : ["Node.js", "TypeScript", "GitHub Actions"],
     details    : ["GitHub Action", "Sep 2020"],
     link       : "https://github.com/ardalanamini/auto-changelog",
   },
-  kutt: {
+  {
     title      : "Kutt.it Node.js Client",
     description: "A TypeScript client for the Kutt URL shortener that works in Node.js and the browser.",
     tech       : ["Node.js", "TypeScript"],
     details    : ["API client", "Nov 2018"],
     link       : "https://github.com/ardalanamini/node-kutt",
   },
-  diffest: {
+  {
     title      : "Diffest",
     description: "A desktop app for reviewing Git changes. Compare branches, inspect commits, or review"
       + " uncommitted work. Group files and mark them as viewed to pick up where you left off.",
@@ -107,14 +106,14 @@ export const REPOSITORIES = {
     details: ["Desktop app", "Dec 2026"],
     link   : "https://github.com/ardalanaminidotcom/diffest",
   },
-  foxify: {
+  {
     title      : "Foxify",
     description: "A fast, easy to use & typescript ready web framework for Node.js",
     tech       : ["TypeScript", "Pnpm"],
     details    : ["Web framework", "Feb 2018"],
     link       : "https://github.com/foxifyjs/foxify",
   },
-  prototyped: {
+  {
     title      : "Prototyped.js",
     description: "Common Typescript ready helpers & prototypes available for both Server-Side"
       + " and Client-Side applications.",
@@ -122,9 +121,7 @@ export const REPOSITORIES = {
     details: ["Utility library", "Jan 2018"],
     link   : "https://github.com/ardalanamini/prototyped.js",
   },
-};
-
-export const PROJECTS = Object.values(REPOSITORIES);
+];
 
 export const EXPERIENCES = [
   {

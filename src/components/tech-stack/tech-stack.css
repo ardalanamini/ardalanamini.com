@@ -1,0 +1,111 @@
+@media screen {
+  .study .chapter.tech-guide {
+    display: block;
+    padding-top: clamp(36px, 7svh, 84px);
+    overflow-wrap: anywhere;
+
+    & .guide-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 16px;
+      align-items: center;
+    }
+    & h2 { font-size: clamp(42px, 4.6vw, 76px); }
+    & h2 + p { grid-column: 1; width: auto; max-width: 60ch; }
+    & [role=group] {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      display: flex;
+      border: 2px solid;
+      border-radius: 6px;
+      box-shadow: 0 3px var(--ink);
+      overflow: hidden;
+    }
+    & button { display: grid; place-items: center; width: 48px; height: 44px; }
+    & button + button { border-left: 2px solid var(--ink); }
+    & button[aria-pressed=true] { background: #ffbf4b; color: var(--ink); }
+    & button:focus-visible { outline-offset: -5px; }
+    & svg { width: 19px; fill: currentColor; }
+    @media (scripting: none) { & [role=group] { display: none; } }
+
+    & dt { font: bold clamp(23px, 2.05vw, 34px)/1.2 var(--serif); letter-spacing: -.04em; }
+    & dd { color: var(--muted); font: 500 clamp(14px, 1.14vw, 18px)/1.8 var(--mono); letter-spacing: -.035em; }
+
+    /* Each illustration occupies one quadrant of the same sprite sheet. */
+    & [data-icon]::before {
+      content: "";
+      aspect-ratio: 1;
+      background: url(./guide.webp) 0 0 / 200% 200%;
+    }
+    & [data-icon=disks]::before { background-position: right top; }
+    & [data-icon=servers]::before { background-position: left bottom; }
+    & [data-icon=lock]::before { background-position: right bottom; }
+
+    & .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: clamp(28px, 5svh, 72px);
+      & > div {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 3;
+        padding-inline: 8px;
+        text-align: center;
+      }
+      & > div + div { border-left: 1px solid var(--rule); }
+      & > div::before { width: min(82%, 25svh, 244px); margin: auto auto 22px; }
+      & dt { align-self: center; }
+      & dd { margin-top: 14px; }
+    }
+
+    & .guide-list {
+      margin-top: 30px;
+      & > div {
+        display: flex;
+        align-items: center;
+        gap: 2vw;
+        border-top: 1px solid var(--rule);
+        padding-block: 12px;
+      }
+      & > div::before { width: clamp(68px, 6vw, 100px); flex: none; }
+      & dd { margin-left: auto; }
+      & ul { display: flex; flex-wrap: wrap; justify-content: end; }
+      & li + li::before { content: "·"; color: var(--accent); padding-inline: 12px; }
+    }
+
+    @media (max-width: 1000px) {
+      & .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      & .guide-grid > div:nth-child(n+3) { margin-top: 28px; }
+      & .guide-grid > div:nth-child(odd) { border: none; }
+      & .guide-grid > div::before { width: min(60%, 160px); margin-bottom: 12px; }
+      & .guide-list > div { display: grid; grid-template-columns: auto 1fr; gap: 2px 20px; }
+      & .guide-list > div::before { grid-row: span 2; }
+      & .guide-list dd { margin: 0; }
+      & .guide-list ul { justify-content: start; }
+    }
+
+    @media (max-width: 590px) {
+      padding-top: 32px;
+      & h2 { font-size: min(10.5vw, 42px); }
+      & h2 + p { grid-column: 1 / -1; }
+      & [role=group] { grid-row: 1; }
+      & button { width: 42px; height: 42px; }
+      & .guide-grid { margin-top: 20px; }
+      & .guide-grid > div { padding-inline: 4px; }
+      & .guide-grid > div:nth-child(n+3) { margin-top: 20px; }
+      & .guide-grid > div::before { width: min(78%, 13svh); margin-bottom: 8px; }
+      & .guide-grid dt { font-size: clamp(19px, 4.8vw, 23px); }
+      & .guide-grid dd { margin-top: 8px; line-height: 1.55; }
+      & .guide-list > div { column-gap: 14px; }
+      & .guide-list > div::before { width: min(18vw, 70px); }
+      & .guide-list dd { font-size: clamp(12px, 3.5vw, 14px); }
+      & .guide-list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+      & .guide-list li + li::before { display: none; }
+    }
+  }
+}
+
+@media print {
+  .study .tech-guide li { display: inline; padding: 0; }
+  .tech-guide li + li::before { content: " / "; }
+}

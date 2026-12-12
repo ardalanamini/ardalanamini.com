@@ -52,18 +52,22 @@ export const SOCIAL_LINKS = {
 export const TECH_STACK = [
   {
     name : "Languages",
+    icon : "typewriter",
     items: ["TypeScript", "Go", "PHP", "C++"],
   },
   {
     name : "Databases & Storage",
+    icon : "disks",
     items: ["MongoDB", "PostgreSQL", "Redis", "S3"],
   },
   {
     name : "Infrastructure",
+    icon : "servers",
     items: ["Kubernetes", "Docker", "AWS", "Terraform"],
   },
   {
     name : "Security",
+    icon : "lock",
     items: ["OAuth2", "JWT", "TLS/SSL", "Pen-testing"],
   },
 ] as const;

@@ -51,3 +51,21 @@ test("the experience timeline lists all roles newest first and offers a sort con
   const companies = [...timeline.matchAll(/<h3[^>]*>([^<]+)<\/h3>/gu)].map(match => match[1]);
   assert.deepEqual(companies, ["Xcoins", "AdaKerja", "AInfluencer", "Chibaki", "Jahangostar Pars Raden"]);
 });
+
+test("the tech stack opens as a grid and offers a list of the same four categories", () => {
+  const stack = html.match(/<section [^>]*id="tech-stack"[^>]*>(.*?)<\/section>/su)?.[1];
+  assert.ok(stack);
+  assert.match(stack, /<button (?=[^>]*aria-pressed="true")[^>]*aria-label="Grid"/u);
+  assert.match(stack, /<button (?=[^>]*aria-pressed="false")[^>]*aria-label="List"/u);
+
+  const groups = [...stack.matchAll(/<dt[^>]*>(.*?)<\/dt>\s*<dd[^>]*>(.*?)<\/dd>/gsu)];
+  assert.deepEqual(groups.map(([, name, items]) => [
+    name.replaceAll("&amp;", "&"),
+    [...items.matchAll(/<li[^>]*>([^<]+)<\/li>/gu)].map(match => match[1]),
+  ]), [
+    ["Languages", ["TypeScript", "Go", "PHP", "C++"]],
+    ["Databases & Storage", ["MongoDB", "PostgreSQL", "Redis", "S3"]],
+    ["Infrastructure", ["Kubernetes", "Docker", "AWS", "Terraform"]],
+    ["Security", ["OAuth2", "JWT", "TLS/SSL", "Pen-testing"]],
+  ]);
+});

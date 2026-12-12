@@ -125,11 +125,6 @@
     & .resume-links { display: flex; flex-wrap: wrap; column-gap: 22px; margin-block: 12px 20px; }
     & .resume-links a { padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
 
-    & dl > div { display: flex; align-items: center; gap: 24px; padding-block: 28px; border-bottom: 1px solid var(--rule); }
-    & dl > div:first-child { padding-top: 0; }
-    & dt { font-size: 20px; font-weight: 500; }
-    & dd { color: var(--muted); margin-left: auto; text-align: right; white-space: pre-wrap; }
-
     & #connect, & footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     & #connect h2 a { display: inline-flex; align-items: center; gap: .24em; font-size: clamp(42px, 6vw, 104px); letter-spacing: -.05em; }
     & #connect .social-links { gap: 0; }
@@ -167,8 +162,6 @@
       & .social-links { gap: 0; }
       & .social-links a { width: 44px; justify-content: center; }
       & .social-links span { display: none; }
-      & dl > div { display: block; }
-      & dd { text-align: left; margin-top: 8px; }
       & #connect, & footer { flex-direction: column; align-items: start; gap: 12px; }
       & footer { font-size: 11px; }
     }

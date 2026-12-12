@@ -56,6 +56,10 @@
       left: var(--bubble-x);
       top: calc(55.5% - 13px);
       &::after { left: calc(50% + var(--switch-x) - var(--bubble-x)); }
+      @media (prefers-reduced-motion: no-preference) {
+        &[data-entrance=waiting]:not(:focus-visible) { opacity: 0; pointer-events: none; }
+        &[data-entrance=shown] { animation: study-pop .45s var(--spring) backwards; }
+      }
     }
     @media (scripting: none) { & button { display: none; } }
 

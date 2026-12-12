@@ -134,7 +134,48 @@
     & p.skills { max-width: none; color: var(--accent); font: 14px/1.6 var(--mono); text-wrap: balance; }
 
     @media (prefers-reduced-motion: no-preference) {
-      & .study-scene { animation: study-enter .5s ease-out; }
+      --settle: cubic-bezier(.22,.76,.23,1);
+      --spring: cubic-bezier(.22,1.46,.45,1);
+      --stagger: 0ms;
+      & .study-map :is(a, button) { transform-origin: bottom center; }
+      & .study-map :is(a, button):focus-visible { --start-opacity: 1; }
+      & .study-scene .study-map[data-entrance=waiting] a:not(:focus-visible) { opacity: 0; pointer-events: none; }
+      & .study-scene .study-map:not([data-entrance=waiting]) a { animation: study-hop .48s steps(7) backwards; }
+      & .study-scene .study-map a:nth-child(2) { animation-delay: 120ms; }
+      & .study-scene .study-map a:nth-child(3) { animation-delay: 240ms; }
+      & .study-scene .study-map::after {
+        content: "z" / "";
+        position: absolute;
+        left: 65%;
+        top: 66%;
+        color: #ffebaa;
+        text-shadow: 1px 2px var(--ink), 1px -1px var(--ink), -1px 0 var(--ink);
+        font: bold clamp(13px, 1.24vw, 20px) var(--mono);
+        pointer-events: none;
+        animation: study-nap 1.65s steps(12) infinite;
+      }
+      /* Anchor the steam to the painted curl above each mug. */
+      & .study-scene .study-map::before, & .desk-printer::before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        bottom: 45.5%;
+        left: 35.5%;
+        width: 2.3%;
+        aspect-ratio: .55;
+        translate: -50% 0;
+        transform-origin: bottom;
+        background: #fff3c3;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 40'%3E%3Cpath d='M11 40C14 30 -5 29 6 16C11 10 18 9 12 0C30 13 5 17 11 26Q16 33 11 40Z'/%3E%3C/svg%3E") center / contain no-repeat;
+        animation: study-steam 1.9s ease-in-out infinite;
+      }
+      & .desk-printer::before {
+        bottom: 70%;
+        left: 21%;
+        width: 5.2%;
+        background: linear-gradient(#eab16d88, #dc9347 65%, #e7b271);
+        animation-duration: 2.2s;
+      }
       & :is(a, button) { transition: color .2s, background-color .2s, transform .2s; }
       & .study-button:hover, & .study-map :is(a, button):is(:hover, :focus-visible) { transform: translateY(-4px); }
       & .study-button:active, & .study-map :is(a, button):active { transform: translateY(3px); }
@@ -187,8 +228,25 @@
     }
   }
 
-  @keyframes study-enter {
-    from { opacity: .25; transform: translateY(10px); }
+  @keyframes study-hop {
+    0% { opacity: var(--start-opacity, 0); transform: translateY(12px) scale(.86); }
+    45% { opacity: 1; transform: translateY(-7px); }
+    78% { transform: translateY(2px); }
+  }
+  @keyframes study-nap {
+    0% { opacity: 0; transform: translateY(6px) scale(.8); }
+    24%, 70% { opacity: 1; }
+    100% { opacity: 0; transform: translate(10px,-24px) scale(1.25); }
+  }
+  @keyframes study-steam {
+    0% { opacity: 0; transform: translateY(18%) scale(.5); }
+    28% { opacity: .92; }
+    55% { opacity: .7; transform: translate(-12%, -26%) scale(1); }
+    100% { opacity: 0; transform: translate(32%, -88%) scale(1.25); }
+  }
+  @keyframes study-pop {
+    from { transform: scale(.67); opacity: var(--start-opacity, 0); }
+    68% { opacity: 1; }
   }
 }
 

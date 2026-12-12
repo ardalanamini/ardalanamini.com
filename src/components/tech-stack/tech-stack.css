@@ -40,6 +40,10 @@
     & [data-icon=disks]::before { background-position: right top; }
     & [data-icon=servers]::before { background-position: left bottom; }
     & [data-icon=lock]::before { background-position: right bottom; }
+    @media (prefers-reduced-motion: no-preference) {
+      & [data-entrance=waiting] { opacity: 0; }
+      & [data-entrance=shown] { animation: guide-rise .55s var(--settle) var(--stagger) backwards; }
+    }
 
     & .guide-grid {
       display: grid;
@@ -102,6 +106,9 @@
       & .guide-list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
       & .guide-list li + li::before { display: none; }
     }
+  }
+  @keyframes guide-rise {
+    from { opacity: 0; transform: translateY(22px); }
   }
 }
 

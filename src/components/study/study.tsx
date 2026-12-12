@@ -1,4 +1,4 @@
-import { component$, useStyles$ } from "@builder.io/qwik";
+import { $, component$, useOnDocument, useSignal, useStyles$, useTask$ } from "@builder.io/qwik";
 import { Contact } from "~/components/contact/contact";
 import { Experience } from "~/components/experience/experience";
 import { Footer } from "~/components/footer/footer";
@@ -7,13 +7,36 @@ import { Hero } from "~/components/hero/hero";
 import { Projects } from "~/components/projects/projects";
 import { Resume } from "~/components/resume/resume";
 import { TechStack } from "~/components/tech-stack/tech-stack";
+import { observeEntrances } from "./motion";
 import styles from "./study.css?inline";
 
 export const Study = component$(() => {
   useStyles$(styles);
+  const root = useSignal<HTMLElement>();
+  const ready = useSignal(false);
+
+  useOnDocument("qinit", $(() => {
+    ready.value = true;
+  }));
+
+  useTask$((task) => {
+    if (!task.track(() => ready.value)) return;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    let stop: (() => void) | null = null;
+    const sync = (): void => {
+      stop?.();
+      stop = motion.matches ? observeEntrances(root.value!) : null;
+    };
+    sync();
+    motion.addEventListener("change", sync);
+    task.cleanup(() => {
+      motion.removeEventListener("change", sync);
+      stop?.();
+    });
+  });
 
   return (
-    <div class="study" id="top">
+    <div class="study" id="top" ref={root}>
       <a class="skip" href="#content">Skip to content</a>
       <Header />
 

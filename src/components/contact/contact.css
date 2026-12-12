@@ -32,6 +32,10 @@
       &:first-child { left: 18%; top: 58%; }
       &:nth-child(2) { left: 52%; top: 85%; }
       &:nth-child(3) { left: 81%; top: 55%; }
+      @media (prefers-reduced-motion: no-preference) {
+        &[data-entrance=waiting]:not(:focus-visible) { opacity: 0; pointer-events: none; }
+        &[data-entrance=shown] { animation: study-hop .48s steps(7) var(--stagger) backwards; }
+      }
     }
 
     @media (max-width: 740px) {

@@ -1,0 +1,51 @@
+@media screen {
+  .study .chapter.timeline {
+    --marker-size: 48px;
+    grid-template-columns: minmax(min-content, 30%) minmax(0, 1fr);
+    gap: 32px 2%;
+    overflow-wrap: anywhere;
+    & .timeline-heading { position: sticky; top: 52px; align-self: start; }
+    & h2 span { color: #d94b17; }
+    & h2 + p { width: auto; }
+    & button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      min-height: 44px;
+      font: 600 14px var(--mono);
+    }
+    & button svg { width: 20px; height: 20px; background: #ffbf4b; color: var(--ink); }
+    & li { position: relative; padding-left: calc(var(--marker-size) + clamp(16px, 2.5vw, 44px)); }
+    & li:not(:last-child) { padding-bottom: clamp(36px, 4vw, 64px); }
+    & li:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      inset: calc(var(--marker-size) + 12px) auto 10px calc(var(--marker-size) / 2 - 2px);
+      width: 4px;
+      background: repeating-linear-gradient(#c3874d 0 4px, transparent 4px 10px);
+    }
+    & li svg { position: absolute; left: 0; top: 2px; width: var(--marker-size); height: var(--marker-size); }
+    & small { display: block; margin-bottom: 4px; color: var(--muted); font: 500 14px/1.5 var(--mono); letter-spacing: -.03em; }
+    & h3 { font: bold clamp(32px, 3vw, 46px)/1.05 var(--serif); letter-spacing: -.045em; }
+    & strong { display: block; font-weight: 600; margin-top: 8px; }
+    & p { max-width: 62ch; text-wrap: pretty; }
+    & .skills { font-size: 13px; }
+    @media (max-width: 900px) {
+      grid-template-columns: 100%;
+      & .timeline-heading { position: static; }
+    }
+    @media (max-width: 560px) { --marker-size: 32px; }
+    @media (scripting: none) { & button { display: none; } }
+  }
+}
+
+@media print {
+  .timeline {
+    & h2 span { display: none; }
+    & .oldest-first { display: flex; flex-direction: column-reverse; }
+    & li > div { display: flex; align-items: baseline; gap: 8pt; }
+    & strong { font-weight: normal; }
+    & small { order: 1; margin-left: auto; white-space: nowrap; }
+  }
+}

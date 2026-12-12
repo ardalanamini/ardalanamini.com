@@ -72,13 +72,14 @@ export function observeEntrances(root: HTMLElement): () => void {
     }
   };
 
-  // Re-observe in DOM order after changing timeline order or field guide layout.
+  // Restore stagger order after a layout change without replaying visible items.
   const layout = new MutationObserver((changes) => {
     for (const { target } of changes) {
       if (!(target instanceof HTMLElement)) continue;
       for (const item of target.querySelectorAll<HTMLElement>(":scope > *")) {
         items.unobserve(item);
-        item.dataset.entrance = "waiting";
+        if (item.getBoundingClientRect().top >= globalThis.innerHeight) item.dataset.entrance = "waiting";
+        else delete item.dataset.entrance;
         items.observe(item);
       }
     }

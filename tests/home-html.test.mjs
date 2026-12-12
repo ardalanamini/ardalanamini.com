@@ -56,9 +56,6 @@ test("the homepage preserves the project repository links", () => {
 
 test("the résumé lists four skills and offers a printable copy with contact links", () => {
   const resume = sectionHtml("resume");
-  const summary = "More than 10 years of experience, 5 roles, 5 open-source projects..."
-    + " Only one motivated software engineer!";
-  assert.ok(labelText(resume).includes(summary));
   const button = resume.match(/<button[^>]*>(.*?)<\/button>/su)?.[1];
   assert.ok(button);
   assert.equal(labelText(button), "Print or save PDF");

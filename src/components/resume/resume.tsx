@@ -1,5 +1,5 @@
 import { component$, useStyles$ } from "@builder.io/qwik";
-import { CONTACT, EXPERIENCE_SUMMARY, PROFILE, SECTIONS, SOCIAL_LINKS } from "~/content/home";
+import { CONTACT, PROFILE, SECTIONS, SOCIAL_LINKS } from "~/content/home";
 import styles from "./resume.css?inline";
 
 export const Resume = component$(() => {
@@ -25,8 +25,6 @@ export const Resume = component$(() => {
           {remainingParts.length > 0 && <strong>{PROFILE.name}</strong>}
           {remainingParts.join(PROFILE.name)}
         </p>
-
-        <p>{EXPERIENCE_SUMMARY}</p>
 
         <ul class="skills">
           {PROFILE.skills.map(skill => <li key={skill}>{skill}</li>)}

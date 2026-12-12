@@ -1,0 +1,110 @@
+@media screen {
+  .study #resume {
+    grid-template-columns: 43% 51%;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: clamp(38px, 7svh, 90px);
+    overflow-wrap: anywhere;
+
+    & h3, & .resume-links { display: none; }
+    & h2 { font-size: clamp(48px, 5.6vw, 90px); }
+    & .resume-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+    & .resume-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 500 clamp(13px, 1vw, 16px)/1.4 var(--mono);
+      letter-spacing: -.045em;
+      color: #315943;
+    }
+    & .resume-status::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      flex: none;
+      margin-left: 2px;
+      background: #86c744;
+      box-shadow: inset 2px 2px #c0e478, 0 0 0 2px #284b28;
+    }
+    & p { font-size: clamp(16px, 1.24vw, 19px); text-wrap: pretty; }
+    & h3 + p { margin-top: 22px; }
+    & strong { color: var(--ink); font-weight: 600; }
+    & .skills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+      margin-top: 24px;
+      padding-block: 20px;
+      border-block: 1px solid var(--rule);
+      font: 500 clamp(14px, 1.06vw, 17px)/1.5 var(--mono);
+      letter-spacing: -.045em;
+    }
+    & li { display: flex; align-items: center; gap: 10px; }
+    & li::before { content: ""; flex: none; width: 8px; height: 8px; background: #ce4d20; }
+
+    & .desk-printer {
+      position: relative;
+      grid-area: 1 / 1;
+      justify-self: center;
+      width: min(100%, max(260px, 76svh));
+      aspect-ratio: 3 / 2;
+      background: url(./printer.webp) center / contain no-repeat;
+    }
+    & button { position: absolute; inset: 0; }
+    @media (scripting: none) { & button { display: none; } }
+    & .study-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: absolute;
+      left: 39%;
+      top: 28%;
+      translate: -50% -100%;
+      white-space: nowrap;
+      padding-inline: 14px;
+      font: 600 clamp(13px, 1.04vw, 16px)/1 var(--mono);
+      letter-spacing: -.045em;
+    }
+    & svg { width: 20px; height: 20px; }
+    & button:is(:hover, :focus-visible) .study-button { background: #ffcf67; }
+    @media (prefers-reduced-motion: no-preference) {
+      & .study-button { transition: transform .2s, background-color .2s; }
+      & button:is(:hover, :focus-visible) .study-button { transform: translateY(-5px); }
+      & button:active .study-button { transform: translateY(2px); }
+    }
+
+    @media (max-width: 860px) {
+      grid-template-columns: 100%;
+      gap: 24px;
+      & .resume-copy { width: min(100%, 580px); justify-self: center; }
+      & .resume-heading { justify-content: space-between; gap: 10px; }
+      & .desk-printer { width: min(74%, max(260px, 40svh), 355px); }
+      & .study-button { left: 40%; top: 27%; }
+      & .skills { margin-top: 16px; padding-block: 14px; }
+    }
+    @media (max-width: 560px) {
+      gap: 16px;
+      padding-block: 28px;
+      & h2 { font-size: min(12vw, 48px); }
+      & .resume-heading { flex-direction: column; }
+      & .desk-printer { width: min(90%, max(245px, 36svh), 280px); }
+      & .study-button { top: 29%; left: 42%; padding-inline: 10px; font-size: 13px; gap: 7px; }
+      & p { font-size: 15px; }
+      & h3 + p { margin-top: 12px; }
+      & .skills { font-size: 13px; gap: 8px; }
+      & li { align-items: baseline; gap: 7px; }
+    }
+  }
+}
+
+@media print {
+  #resume {
+    & .resume-heading { display: none; }
+    & h3 { font-size: 19pt; }
+    & strong { font-weight: inherit; }
+    & li { display: inline; padding: 0; }
+    & li + li::before { content: " · "; }
+    & .resume-links { display: flex; gap: 14pt; margin-top: 4pt; }
+  }
+}

@@ -89,7 +89,7 @@
       position: absolute;
       inset: -9px;
     }
-    & .study-map a::after {
+    & .study-map a::after, & .desk-printer .study-button::after {
       content: "";
       position: absolute;
       left: 50%;
@@ -122,8 +122,6 @@
     & .chapter p { margin-top: 10px; color: var(--muted); max-width: 64ch; }
     & h2 + p { width: 80%; font-size: 15px; text-wrap: pretty; }
     & p.skills { max-width: none; color: var(--accent); font: 14px/1.6 var(--mono); text-wrap: balance; }
-    & .resume-links { display: flex; flex-wrap: wrap; column-gap: 22px; margin-block: 12px 20px; }
-    & .resume-links a { padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
 
     & footer {
       display: flex;
@@ -171,7 +169,6 @@
       & .study-home { font-size: min(4vw, 14px); gap: 6px; }
       & .study-home svg { width: 30px; }
       & h2 { font-size: min(14vw, 40px); }
-      & .resume-links a:first-child { width: 100%; }
       & .study-scene .study-map { width: 104%; }
       & .study-map > a { font-size: 12px; padding: 7px; }
       & .study-map a[href="#experience"] { top: min(11%, var(--projects-y) - 3em); }
@@ -194,14 +191,12 @@
     font: 10pt/1.25 Arial, sans-serif;
     color: black;
 
-    & :is(.skip, header, .study-scene, button, footer, svg, #connect, h2 + p, h2 span), & #resume h2 { display: none; }
+    & :is(.skip, header, .study-scene, button, footer, svg, #connect, h2 + p, h2 span) { display: none; }
     & main { display: flex; flex-direction: column; }
     & #projects { order: 1; }
     & #tech-stack { order: 2; }
     & h2 { font: bold 14pt Georgia, serif; margin: 10pt 0 4pt; border-bottom: 1px solid; break-after: avoid; }
     & h3, & dt { font-weight: 700; }
-    & #resume h3 { font-size: 19pt; }
-    & .resume-links { display: flex; gap: 14pt; margin-top: 4pt; }
     & a { text-decoration: underline; }
     & li, & dl div { break-inside: avoid; padding-block: 2pt; }
     & dl div { display: flex; justify-content: space-between; }

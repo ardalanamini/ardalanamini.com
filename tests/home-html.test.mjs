@@ -3,8 +3,12 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { URL } from "node:url";
 
+function destinations(markup) {
+  return [...markup.matchAll(/<a [^>]*href="([^"]+)"/gu)].map(match => match[1]);
+}
+
 const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
-const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/gu)].map(match => match[1]);
+const links = destinations(html);
 
 function sectionHtml(id) {
   const section = html.match(new RegExp(`<section [^>]*id="${ id }"[^>]*>(.*?)</section>`, "su"))?.[1];
@@ -25,14 +29,26 @@ test("the homepage links directly to each section and every fragment has a targe
 });
 
 test("the homepage preserves the project repository links", () => {
-  const destinations = [
+  const repositories = [
     "https://github.com/foxifyjs/foxify",
     "https://github.com/ardalanamini/node-kutt",
     "https://github.com/ardalanamini/auto-changelog",
     "https://github.com/ardalanamini/prototyped.js",
   ];
 
-  for (const url of destinations) assert.ok(links.includes(url), url);
+  for (const url of repositories) assert.ok(links.includes(url), url);
+});
+
+test("the résumé lists four skills and offers a printable copy with contact links", () => {
+  const resume = sectionHtml("resume");
+  const button = resume.match(/<button[^>]*>(.*?)<\/button>/su)?.[1];
+  assert.ok(button);
+  assert.equal(labelText(button), "Print or save PDF");
+
+  const skills = [...resume.matchAll(/<li[^>]*>([^<]+)<\/li>/gu)].map(match => match[1]);
+  assert.deepEqual(skills, ["Distributed Systems", "API Design", "Database Optimization", "Cloud Native"]);
+
+  assert.deepEqual(destinations(resume), destinations(sectionHtml("connect")));
 });
 
 test("the project browser offers search and opens Foxify by default", () => {

@@ -3,7 +3,6 @@ import { toMarkdown } from "mdast-util-to-markdown";
 import {
   CONTACT,
   EXPERIENCES,
-  EXPERIENCE_SUMMARY,
   PROFILE,
   PROJECTS,
   SECTIONS,
@@ -48,7 +47,6 @@ export function renderHomeMarkdown(): string {
       paragraph(PROFILE.availability),
       paragraph(PROFILE.biography),
       list(PROFILE.skills),
-      paragraph(EXPERIENCE_SUMMARY),
       heading(2, SECTIONS.projects.title),
       paragraph(SECTIONS.projects.description),
       ...PROJECTS.flatMap((project): RootContent[] => [
@@ -62,11 +60,12 @@ export function renderHomeMarkdown(): string {
         paragraph(project.tech.join(", ")),
       ]),
       heading(2, SECTIONS.experience.title),
+      paragraph(SECTIONS.experience.description),
       ...EXPERIENCES.flatMap((experience): RootContent[] => [
         heading(3, experience.company),
         paragraph(experience.role),
-        paragraph(experience.period),
-        paragraph(experience.description),
+        paragraph([experience.period, experience.location].filter(Boolean).join(" · ")),
+        ...experience.description.map(paragraph),
         list(experience.achievements),
       ]),
       heading(2, SECTIONS.techStack.title),

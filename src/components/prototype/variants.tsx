@@ -62,7 +62,7 @@ const Career = component$(() => (
         </summary>
 
         <div>
-          <p>{job.description}</p>
+          <p>{job.description.join(" ")}</p>
           <p>{job.achievements.join("  ·  ")}</p>
         </div>
       </details>

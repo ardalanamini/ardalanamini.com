@@ -78,12 +78,16 @@ export const Experience = component$(() => {
               </svg>
 
               <div>
-                <small>{job.period}</small>
+                <small>
+                  {job.period}
+                  {job.location && <span>{job.location}</span>}
+                </small>
+
                 <h3>{job.company}</h3>
                 <strong>{job.role}</strong>
               </div>
 
-              <p>{job.description}</p>
+              {job.description.map(line => <p key={line}>{line}</p>)}
               <p class="skills">{job.achievements.join(" · ")}</p>
             </li>
           );

@@ -1,3 +1,5 @@
+.timeline small span::before { content: " · "; }
+
 @media screen {
   .study .chapter.timeline {
     --marker-size: 48px;
@@ -50,6 +52,10 @@
       grid-template-columns: 100%;
       & .timeline-heading { position: static; }
     }
+    @media (max-width: 640px) {
+      & small span { display: block; }
+      & small span::before { content: none; }
+    }
     @media (max-width: 560px) { --marker-size: 32px; }
     @media (scripting: none) { & button { display: none; } }
   }
@@ -66,8 +72,8 @@
 @media print {
   .timeline {
     & .oldest-first { display: flex; flex-direction: column-reverse; }
-    & li > div { display: flex; align-items: baseline; gap: 8pt; }
+    & li > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8pt; }
     & strong { font-weight: normal; }
-    & small { order: 1; margin-left: auto; white-space: nowrap; }
+    & small { order: 1; margin-left: auto; white-space: nowrap; font-size: 8pt; }
   }
 }

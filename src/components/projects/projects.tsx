@@ -22,6 +22,8 @@ export const Projects = component$(() => {
         <span aria-hidden="true">.</span>
       </h2>
 
+      <p>{SECTIONS.projects.description}</p>
+
       <div class="crt-case">
         <div class="crt-screen">
           <label class="crt-search">
@@ -92,7 +94,7 @@ export const Projects = component$(() => {
 
         <div class="crt-bezel">
           <i />
-          {SECTIONS.projects.description}
+          {SECTIONS.projects.bezelLabel}
           <b />
         </div>
       </div>

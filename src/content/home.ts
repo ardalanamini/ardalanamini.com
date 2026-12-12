@@ -2,23 +2,24 @@ export const PROFILE = {
   name           : "Ardalan Amini",
   availability   : "Open for Opportunities",
   careerStartYear: 2016,
-  introduction   : "I’m a software engineer. I’ve built backends for payroll and payments,"
-    + " and I make open-source tools for other developers.",
-  biography: "I'm Ardalan Amini, Software Engineer specializing in distributed systems,"
-    + " high-performance infrastructure,"
-    + " and scalable cloud solutions.",
-  skills: ["Distributed Systems", "API Design", "Database Optimization", "Cloud Native"],
+  introduction   : "I’m a senior software engineer and team lead. I’ve built backends for payroll and payments."
+    + " My open-source projects range from a Node.js framework to a Git review app.",
+  biography: "I’m Ardalan Amini, a senior software engineer with over 10 years of experience building"
+    + " web applications and more than four years leading teams. I focus on software that’s easy to maintain"
+    + " and tools that help developers work faster.",
+  skills: ["Backend architecture", "Team leadership", "Service reliability", "Developer tools"],
 };
 
 export const SECTIONS = {
   resume  : { title: "Résumé" },
   projects: {
     title      : "Projects",
-    description: "Open Source Repositories & Contributions",
+    description: "Explore my open-source projects by name or technology.",
+    bezelLabel : "Open Source Repositories & Contributions",
   },
   experience: {
     title      : "Experience",
-    description: "System Logs // Professional Experience",
+    description: "Five roles in software engineering, from HR systems to payments.",
   },
   techStack: {
     title      : "Tech Stack",
@@ -54,7 +55,7 @@ export const TECH_STACK = [
   {
     name : "Languages",
     icon : "typewriter",
-    items: ["TypeScript", "Go", "PHP", "C++"],
+    items: ["TypeScript", "Go", "PHP", "C++", "Kotlin", "Rust", "CSS"],
   },
   {
     name : "Databases & Storage",
@@ -64,57 +65,79 @@ export const TECH_STACK = [
   {
     name : "Infrastructure",
     icon : "servers",
-    items: ["Kubernetes", "Docker", "AWS", "Terraform"],
+    items: ["Kubernetes", "Docker", "AWS", "Terraform", "DigitalOcean", "Grafana", "Sentry"],
   },
   {
     name : "Security",
     icon : "lock",
     items: ["OAuth2", "JWT", "TLS/SSL", "Pen-testing"],
   },
+  {
+    name : "Frameworks & Libraries",
+    icon : "books",
+    items: ["Nest.js", "Fiber", "Spring", "React.js", "Next.js", "Express", "Laravel", "JUnit", "Jest"],
+  },
+  {
+    name : "Tools",
+    icon : "toolbox",
+    items: ["Jira", "GitHub", "GitLab", "Linear", "Trello", "Zed", "Visual Studio Code", "WebStorm", "GoLand", "Git"],
+  },
 ] as const;
 
 export const PROJECTS = [
   {
-    title: "Foxify",
-    description:
-      "A fast, easy to use & typescript ready web framework for Node.js",
-    metrics: ["152 Stars", "MIT License", "v0.10.7"],
-    tech   : ["TypeScript", "Pnpm"],
-    link   : "https://github.com/foxifyjs/foxify",
+    title      : "GitHub Automatic Changelog",
+    description: "Turn commit messages into a changelog with a GitHub Action you can customize.",
+    tech       : ["Node.js", "TypeScript", "GitHub Actions"],
+    metrics    : ["GitHub Action", "Sep 2020"],
+    link       : "https://github.com/ardalanamini/auto-changelog",
   },
   {
-    title: "Kutt.it Node.js Client",
-    description:
-      "Node.js & browser (TypeScript) client for Kutt url shortener.",
-    metrics: ["40 Stars", "MIT License", "v3.0.2"],
+    title      : "Kutt.it Node.js Client",
+    description: "A TypeScript client for the Kutt URL shortener that works in Node.js and the browser.",
+    tech       : ["Node.js", "TypeScript"],
+    metrics    : ["API client", "Nov 2018"],
+    link       : "https://github.com/ardalanamini/node-kutt",
+  },
+  {
+    title      : "Diffest",
+    description: "A desktop app for reviewing Git changes. Compare branches, inspect commits, or review"
+      + " uncommitted work. Group files and mark them as viewed to pick up where you left off.",
+    tech   : ["Tauri", "Svelte", "Rust"],
+    metrics: ["Desktop app", "Dec 2026"],
+    link   : "https://github.com/ardalanaminidotcom/diffest",
+  },
+  {
+    title      : "Foxify",
+    description: "A fast, easy to use & typescript ready web framework for Node.js",
+    tech       : ["TypeScript", "Pnpm"],
+    metrics    : ["Web framework", "Feb 2018"],
+    link       : "https://github.com/foxifyjs/foxify",
+  },
+  {
+    title      : "Prototyped.js",
+    description: "Common Typescript ready helpers & prototypes available for both Server-Side"
+      + " and Client-Side applications.",
     tech   : ["TypeScript"],
-    link   : "https://github.com/ardalanamini/node-kutt",
-  },
-  {
-    title: "Github Automatic Changelog",
-    description:
-      "A GitHub action that automatically generates changelogs from commit messages.",
-    metrics: ["28 Stars", "MIT License", "v4.0.6"],
-    tech   : ["Node.js", "TypeScript", "GitHub Actions"],
-    link   : "https://github.com/ardalanamini/auto-changelog",
-  },
-  {
-    title: "Prototyped.js",
-    description:
-      "Common Typescript ready helpers & prototypes available for both Server-Side and Client-Side applications.",
-    metrics: ["25 Stars", "MIT License", "v3.0.5"],
-    tech   : ["TypeScript"],
+    metrics: ["Utility library", "Jan 2018"],
     link   : "https://github.com/ardalanamini/prototyped.js",
   },
 ];
 
 export const EXPERIENCES = [
   {
-    company     : "Xcoins",
-    marker      : "coin",
-    role        : "Senior Software Engineer - Back End Team Lead",
-    period      : "Sep 2022 - Nov 2025",
-    description : "Crypto currency exchange and payment processing platform.",
+    company    : "XCoins",
+    marker     : "coin",
+    role       : "Senior Software Engineer – Back End Team Lead",
+    period     : "Sep 2022 – Nov 2026",
+    location   : "Full-time · Remote · Malta",
+    description: [
+      "I led five backend engineers. We maintained 99.99% uptime across five critical AWS microservices.",
+      "I designed and launched backends for new products. Database and service improvements made API responses"
+      + " 30% faster and cut infrastructure costs by 20%.",
+      "Moving to a monorepo cut development time by 25%. Changes to our CI/CD pipelines cut deployment time by 60%.",
+      "I worked with frontend and QA engineers to speed up integration testing and releases by 40%.",
+    ],
     achievements: [
       "Nest.js",
       "TypeScript",
@@ -124,12 +147,17 @@ export const EXPERIENCES = [
     ],
   },
   {
-    company: "AdaKerja",
-    marker : "calendar",
-    role   : "Senior Software Engineer",
-    period : "Jul 2020 — Jul 2022",
-    description:
-      "Attendance & Payroll management system that consists of two sides, employers & job seekers.",
+    company    : "AdaKerja",
+    marker     : "calendar",
+    role       : "Senior Software Engineer",
+    period     : "Jul 2020 – Jul 2022",
+    location   : "Full-time · Remote · Singapore",
+    description: [
+      "I designed a backend with Docker and AWS Lambda for a platform with over 100,000 users"
+      + " and 10,000 jobs. We cut onboarding time by 15%.",
+      "New features increased user growth by 35% and engagement by 20%.",
+      "I built an automated testing framework that reduced production bugs by 30%.",
+    ],
     achievements: [
       "Express.js",
       "TypeScript",
@@ -139,38 +167,41 @@ export const EXPERIENCES = [
     ],
   },
   {
-    company: "AInfluencer",
-    marker : "camera",
-    role   : "Senior Back End Developer",
-    period : "Jul 2019 — Jul 2020",
-    description:
-      "AI-based Instagram social marketing platform, editing, suggesting & automating posts & stories for influencers"
-      + " & connecting them to the suitable accounts for advertisement purposes.",
+    company    : "AInfluencer",
+    marker     : "camera",
+    role       : "Senior Backend Developer",
+    period     : "Jul 2019 – Jul 2020",
+    location   : "Full-time · Remote · Canada",
+    description: [
+      "I added real-time editing to in-app messages. Businesses and influencers could work on"
+      + " content together in groups of up to five.",
+      "I led the adoption of new technologies that sped up feature deployment by 20%."
+      + " The backend architecture I designed improved development efficiency by 25%.",
+    ],
     achievements: ["Express.js", "TypeScript", "Laravel", "MongoDB", "CI/CD"],
   },
   {
-    company: "Chibaki",
-    marker : "briefcase",
-    role   : "Senior Back End Developer",
-    period : "Aug 2018 — Feb 2019",
-    description:
+    company    : "Chibaki",
+    marker     : "briefcase",
+    role       : "Senior Back End Developer",
+    period     : "Aug 2018 — Feb 2019",
+    location   : null,
+    description: [
       "Online platform to find local professionals suitable for the posted jobs that consisted of two sides,"
       + " employers & professionals.",
+    ],
     achievements: ["Express.js", "Mongoose.js", "Jest", "MongoDB", "Docker"],
   },
   {
-    company: "Jahangostar Pars Raden",
-    marker : "folder",
-    role   : "Software Engineer",
-    period : "Nov 2016 — Sep 2018",
-    description:
+    company    : "Jahangostar Pars Raden",
+    marker     : "folder",
+    role       : "Software Engineer",
+    period     : "Nov 2016 — Sep 2018",
+    location   : null,
+    description: [
       "Cloud based human resource management system allowing HR teams and business owners to manage and automate"
       + " contracts, attendances, leaves & salaries.",
+    ],
     achievements: ["Laravel", "MariaDB", "React.js", "Redis", "Docker"],
   },
 ] as const;
-
-// Both representations use the same build-time statistics.
-export const EXPERIENCE_SUMMARY = `${ new Date().getFullYear() - PROFILE.careerStartYear } years of experience,`
-  + ` ${ EXPERIENCES.length } roles,`
-  + ` ${ PROJECTS.length }+ personal projects, 1 motivated software engineer`;

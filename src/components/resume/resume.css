@@ -34,8 +34,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px 20px;
       margin-top: 24px;
-      padding-block: 20px;
-      border-block: 1px solid var(--rule);
       font: 500 clamp(14px, 1.06vw, 17px)/1.5 var(--mono);
       letter-spacing: -.045em;
     }
@@ -68,7 +66,7 @@
       & .resume-copy { width: min(100%, 580px); justify-self: center; }
       & .resume-heading { justify-content: space-between; gap: 10px; }
       & .desk-printer { width: min(74%, max(260px, 40svh), 355px); }
-      & .skills { margin-top: 16px; padding-block: 14px; }
+      & .skills { margin-top: 16px; }
     }
     @media (max-width: 560px) {
       gap: 16px;

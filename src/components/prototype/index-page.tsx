@@ -47,10 +47,10 @@ export const VariantM = component$(() => {
         <p>
           I also write tools for developers. My projects include
           {" "}
-          <a href={PROJECTS[0].link}>Foxify</a>
+          <a href={PROJECTS.find(project => project.title === "Foxify")?.link}>Foxify</a>
           , a web framework for Node.js, and a
           {" "}
-          <a href={PROJECTS[2].link}>GitHub Action</a>
+          <a href={PROJECTS.find(project => project.title === "GitHub Automatic Changelog")?.link}>GitHub Action</a>
           {" "}
           that turns commit messages into release notes.
         </p>

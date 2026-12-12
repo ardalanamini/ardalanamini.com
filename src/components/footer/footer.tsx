@@ -1,4 +1,5 @@
 import { $, component$, useOnWindow, useSignal, useStyles$ } from "@builder.io/qwik";
+import { PROFILE } from "~/content/home";
 import styles from "./footer.css?inline";
 
 export const Footer = component$(() => {
@@ -23,7 +24,7 @@ export const Footer = component$(() => {
         </svg>
 
         <p>
-          {`© ${ new Date().getFullYear() } ARDALAN_AMINI`}
+          {`© ${ new Date().getFullYear() } ${ PROFILE.name }`}
           <br />
           <span>// ALL RIGHTS RESERVED</span>
         </p>

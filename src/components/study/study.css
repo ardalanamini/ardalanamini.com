@@ -256,14 +256,14 @@
 
   body { background: white; }
   .study {
-    font: 10pt/1.25 Arial, sans-serif;
+    font: 9.5pt/1.2 Arial, sans-serif;
     color: black;
 
     & :is(.skip, header, .study-scene, button, footer, svg, #connect, h2 + p, h2 span) { display: none; }
     & main { display: flex; flex-direction: column; }
     & #projects { order: 1; }
     & #tech-stack { order: 2; }
-    & h2 { font: bold 14pt Georgia, serif; margin: 10pt 0 4pt; border-bottom: 1px solid; break-after: avoid; }
+    & h2 { font: bold 14pt Georgia, serif; margin: 7pt 0 4pt; border-bottom: 1px solid; break-after: avoid; }
     & h3, & dt { font-weight: 700; }
     & a { text-decoration: underline; }
     & li, & dl div { break-inside: avoid; padding-block: 2pt; }

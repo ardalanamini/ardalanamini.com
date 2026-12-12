@@ -42,7 +42,7 @@
       letter-spacing: -.055em;
     }
     & .study-intro small { display: block; font: 500 .23em/1.4 var(--mono); letter-spacing: -.06em; margin-bottom: .55em; }
-    & .study-intro h1 span { color: #d94b17; }
+    & .study-intro h1 span, & .chapter h2 span { color: #d94b17; }
     & .study-intro p {
       margin: 26px 0 32px;
       max-width: 34ch;
@@ -200,7 +200,7 @@
     font: 10pt/1.25 Arial, sans-serif;
     color: black;
 
-    & :is(.skip, header, .study-scene, button, footer, svg, #connect, h2 + p), & #resume h2 { display: none; }
+    & :is(.skip, header, .study-scene, button, footer, svg, #connect, h2 + p, h2 span), & #resume h2 { display: none; }
     & main { display: flex; flex-direction: column; }
     & #projects { order: 1; }
     & #tech-stack { order: 2; }

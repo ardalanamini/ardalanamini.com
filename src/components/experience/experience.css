@@ -5,7 +5,6 @@
     gap: 32px 2%;
     overflow-wrap: anywhere;
     & .timeline-heading { position: sticky; top: 52px; align-self: start; }
-    & h2 span { color: #d94b17; }
     & h2 + p { width: auto; }
     & button {
       display: flex;
@@ -42,7 +41,6 @@
 
 @media print {
   .timeline {
-    & h2 span { display: none; }
     & .oldest-first { display: flex; flex-direction: column-reverse; }
     & li > div { display: flex; align-items: baseline; gap: 8pt; }
     & strong { font-weight: normal; }

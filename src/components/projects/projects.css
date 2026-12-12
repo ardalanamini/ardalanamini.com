@@ -7,7 +7,6 @@
     display: block;
     overflow-wrap: anywhere;
     & h2 { margin-bottom: clamp(24px, 3vw, 46px); }
-    & h2 span { color: #d94b17; }
 
     & .crt-case {
       padding: clamp(14px, 2.4vw, 38px);
@@ -164,7 +163,7 @@
 
 @media print {
   .project-browser {
-    & .crt-search, & .crt-directory, & .crt-bezel, & .empty, & h2 span { display: none; }
+    & .crt-search, & .crt-directory, & .crt-bezel, & .empty { display: none; }
     & article { break-inside: avoid; padding-block: 2pt; }
     & .crt-tools, & small, & .crt-link { font-size: 9pt; color: #444; }
     & .crt-tools, & small { display: inline; margin-right: 12pt; }

@@ -7,7 +7,8 @@ export const Projects = component$(() => {
   useStyles$(styles);
   const query = useSignal("");
   const selected = useSignal(PROJECTS[0].title);
-  const term = query.value.trim().toLowerCase();
+  const term = query.value.replaceAll(/[\s·]+/gu, " ").trim()
+    .toLowerCase();
   const matches = PROJECTS.filter(({ title, description, tech, metrics }) => (
     [title, description, ...tech, ...metrics].join(" ").toLowerCase()
       .includes(term)

@@ -46,7 +46,7 @@ test("the project browser offers search and opens Foxify by default", () => {
 test("the experience timeline lists all roles newest first and offers a sort control", () => {
   const timeline = html.match(/<section [^>]*id="experience"[^>]*>(.*?)<\/section>/su)?.[1];
   assert.ok(timeline);
-  assert.match(timeline, /<button [^>]*>.*?Newest first.*?<\/button>/su);
+  assert.match(timeline, /<button [^>]*aria-live="polite"[^>]*>.*?Newest first.*?<\/button>/su);
 
   const companies = [...timeline.matchAll(/<h3[^>]*>([^<]+)<\/h3>/gu)].map(match => match[1]);
   assert.deepEqual(companies, ["Xcoins", "AdaKerja", "AInfluencer", "Chibaki", "Jahangostar Pars Raden"]);

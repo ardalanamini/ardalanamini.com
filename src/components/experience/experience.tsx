@@ -3,26 +3,26 @@ import { EXPERIENCES, SECTIONS } from "~/content/home";
 import { ArrowRightIcon } from "~/icons/arrow-right";
 import styles from "./experience.css?inline";
 
-const markers: Record<string, [color: string, shape: string, light: string, detail: string]> = {
-  Xcoins: [
+const markers = {
+  coin: [
     "#ffb633",
     "M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z",
     "M5 2h6v1H5zM3 4h2v1H3zM2 5h1v6H2z",
     "M7 3h2v1h2v2H7v1h4v5H9v1H7v-1H5v-2h4V9H5V4h2z",
   ],
-  AdaKerja: [
+  calendar: [
     "#f17d47",
     "M1 3h14v11H1zM4 2h1v2H4zM11 2h1v2h-1z",
     "M2 6h12v7H2z",
     "M4 7h2v2H4zM7 7h2v2H7zM10 7h2v2h-2zM4 10h2v2H4zM7 10h2v2H7z",
   ],
-  AInfluencer: [
+  camera: [
     "#8fb7b3",
     "M1 5h1V4h3V2h6v2h3v1h1v8H1z",
     "M2 5h3v1H2zM6 6h4v1h1v4h-1v1H6v-1H5V7h1z",
     "M7 7h2v1h1v2H9v1H7v-1H6V8h1zM12 5h2v2h-2z",
   ],
-  Chibaki: [
+  briefcase: [
     "#cc7748",
     "M1 5h4V2h6v3h4v9H1zM6 3v2h4V3z",
     "M2 6h12v1H2zM7 8h2v3H7z",
@@ -34,7 +34,7 @@ const markers: Record<string, [color: string, shape: string, light: string, deta
     "M3 5h4v1h6v2H3z",
     "M1 7h14v1H1zM9 10h4v1H9z",
   ],
-};
+} as const;
 
 export const Experience = component$(() => {
   useStyles$(styles);
@@ -52,6 +52,7 @@ export const Experience = component$(() => {
         <p>{SECTIONS.experience.description}</p>
 
         <button
+          aria-live="polite"
           type="button"
           title={oldestFirst.value ? "Show newest first" : "Show oldest first"}
           onClick$={() => {
@@ -65,7 +66,7 @@ export const Experience = component$(() => {
 
       <ol class={{ "oldest-first": oldestFirst.value }}>
         {roles.map((job) => {
-          const [color, shape, light, detail] = markers[job.company] ?? markers.folder;
+          const [color, shape, light, detail] = markers[job.marker];
 
           return (
             <li key={job.company}>

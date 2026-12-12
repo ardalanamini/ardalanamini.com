@@ -106,6 +106,7 @@ export const PROJECTS = [
 export const EXPERIENCES = [
   {
     company     : "Xcoins",
+    marker      : "coin",
     role        : "Senior Software Engineer - Back End Team Lead",
     period      : "Sep 2022 - Nov 2025",
     description : "Crypto currency exchange and payment processing platform.",
@@ -119,6 +120,7 @@ export const EXPERIENCES = [
   },
   {
     company: "AdaKerja",
+    marker : "calendar",
     role   : "Senior Software Engineer",
     period : "Jul 2020 — Jul 2022",
     description:
@@ -133,6 +135,7 @@ export const EXPERIENCES = [
   },
   {
     company: "AInfluencer",
+    marker : "camera",
     role   : "Senior Back End Developer",
     period : "Jul 2019 — Jul 2020",
     description:
@@ -142,6 +145,7 @@ export const EXPERIENCES = [
   },
   {
     company: "Chibaki",
+    marker : "briefcase",
     role   : "Senior Back End Developer",
     period : "Aug 2018 — Feb 2019",
     description:
@@ -151,6 +155,7 @@ export const EXPERIENCES = [
   },
   {
     company: "Jahangostar Pars Raden",
+    marker : "folder",
     role   : "Software Engineer",
     period : "Nov 2016 — Sep 2018",
     description:
@@ -158,7 +163,7 @@ export const EXPERIENCES = [
       + " contracts, attendances, leaves & salaries.",
     achievements: ["Laravel", "MariaDB", "React.js", "Redis", "Docker"],
   },
-];
+] as const;
 
 // Both representations use the same build-time statistics.
 export const EXPERIENCE_SUMMARY = `${ new Date().getFullYear() - PROFILE.careerStartYear } years of experience,`

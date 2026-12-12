@@ -12,6 +12,10 @@ function sectionHtml(id) {
   return section;
 }
 
+function labelText(markup) {
+  return markup.replaceAll(/<[^>]+>/gu, "").trim();
+}
+
 test("the homepage links directly to each section and every fragment has a target", () => {
   const sections = ["resume", "projects", "experience", "tech-stack", "connect"];
   for (const section of sections) assert.ok(links.includes(`#${ section }`), section);
@@ -20,12 +24,8 @@ test("the homepage links directly to each section and every fragment has a targe
   for (const href of fragments) assert.ok(html.includes(` id="${ href.slice(1) }"`), href);
 });
 
-test("the homepage preserves the email, social profiles and project repositories", () => {
+test("the homepage preserves the project repository links", () => {
   const destinations = [
-    "mailto:ardalanamini22@gmail.com",
-    "https://github.com/ardalanamini",
-    "https://www.linkedin.com/in/ardalanamini/",
-    "https://t.me/ardalanamini",
     "https://github.com/foxifyjs/foxify",
     "https://github.com/ardalanamini/node-kutt",
     "https://github.com/ardalanamini/auto-changelog",
@@ -40,7 +40,7 @@ test("the project browser offers search and opens Foxify by default", () => {
   assert.match(projects, /<input [^>]*type="search"/u);
 
   const folders = [...projects.matchAll(/<button [^>]*aria-pressed="(true|false)"[^>]*>(.*?)<\/button>/gsu)];
-  assert.deepEqual(folders.map(([, pressed, label]) => [pressed, label.replaceAll(/<[^>]+>/gu, "").trim()]), [
+  assert.deepEqual(folders.map(([, pressed, label]) => [pressed, labelText(label)]), [
     ["true", "Foxify"],
     ["false", "Kutt.it Node.js Client"],
     ["false", "Github Automatic Changelog"],
@@ -79,7 +79,7 @@ test("the tech stack opens as a grid and offers a list of the same four categori
 test("Get in touch offers Say hello by email and three labeled social links", () => {
   const contact = sectionHtml("connect");
   const actions = [...contact.matchAll(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gsu)];
-  assert.deepEqual(actions.map(([, href, label]) => [label.replaceAll(/<[^>]+>/gu, "").trim(), href]), [
+  assert.deepEqual(actions.map(([, href, label]) => [labelText(label), href]), [
     ["Say hello", "mailto:ardalanamini22@gmail.com"],
     ["GitHub", "https://github.com/ardalanamini"],
     ["LinkedIn", "https://www.linkedin.com/in/ardalanamini/"],

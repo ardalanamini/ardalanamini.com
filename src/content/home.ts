@@ -84,45 +84,47 @@ export const TECH_STACK = [
   },
 ] as const;
 
-export const PROJECTS = [
-  {
+export const REPOSITORIES = {
+  changelog: {
     title      : "GitHub Automatic Changelog",
     description: "Turn commit messages into a changelog with a GitHub Action you can customize.",
     tech       : ["Node.js", "TypeScript", "GitHub Actions"],
-    metrics    : ["GitHub Action", "Sep 2020"],
+    details    : ["GitHub Action", "Sep 2020"],
     link       : "https://github.com/ardalanamini/auto-changelog",
   },
-  {
+  kutt: {
     title      : "Kutt.it Node.js Client",
     description: "A TypeScript client for the Kutt URL shortener that works in Node.js and the browser.",
     tech       : ["Node.js", "TypeScript"],
-    metrics    : ["API client", "Nov 2018"],
+    details    : ["API client", "Nov 2018"],
     link       : "https://github.com/ardalanamini/node-kutt",
   },
-  {
+  diffest: {
     title      : "Diffest",
     description: "A desktop app for reviewing Git changes. Compare branches, inspect commits, or review"
       + " uncommitted work. Group files and mark them as viewed to pick up where you left off.",
     tech   : ["Tauri", "Svelte", "Rust"],
-    metrics: ["Desktop app", "Dec 2026"],
+    details: ["Desktop app", "Dec 2026"],
     link   : "https://github.com/ardalanaminidotcom/diffest",
   },
-  {
+  foxify: {
     title      : "Foxify",
     description: "A fast, easy to use & typescript ready web framework for Node.js",
     tech       : ["TypeScript", "Pnpm"],
-    metrics    : ["Web framework", "Feb 2018"],
+    details    : ["Web framework", "Feb 2018"],
     link       : "https://github.com/foxifyjs/foxify",
   },
-  {
+  prototyped: {
     title      : "Prototyped.js",
     description: "Common Typescript ready helpers & prototypes available for both Server-Side"
       + " and Client-Side applications.",
     tech   : ["TypeScript"],
-    metrics: ["Utility library", "Jan 2018"],
+    details: ["Utility library", "Jan 2018"],
     link   : "https://github.com/ardalanamini/prototyped.js",
   },
-];
+};
+
+export const PROJECTS = Object.values(REPOSITORIES);
 
 export const EXPERIENCES = [
   {

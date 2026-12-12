@@ -1,5 +1,5 @@
 import { component$, useSignal } from "@builder.io/qwik";
-import { CONTACT, EXPERIENCES, PROFILE, PROJECTS, SOCIAL_LINKS, TECH_STACK } from "~/content/home";
+import { CONTACT, EXPERIENCES, PROFILE, REPOSITORIES, SOCIAL_LINKS, TECH_STACK } from "~/content/home";
 import { ArrowRightIcon } from "~/icons/arrow-right";
 import { GithubIcon } from "~/icons/github";
 import { LinkedInIcon } from "~/icons/linkedin";
@@ -8,6 +8,9 @@ import { Sculpture } from "./sculpture";
 
 const email = `mailto:${ CONTACT.email }`;
 const [first, last] = PROFILE.name.split(" ");
+// These four project summaries and wire sculptures share the original comparison order.
+const { foxify, kutt, changelog, prototyped } = REPOSITORIES;
+export const featuredProjects = [foxify, kutt, changelog, prototyped];
 const summaries = [
   "A fast web framework for Node.js with built-in TypeScript support.",
   "A TypeScript client for shortening links with Kutt in Node.js and the browser.",
@@ -34,14 +37,14 @@ const Socials = component$(() => (
 
 export const Projects = component$(() => (
   <div class="repositories">
-    {PROJECTS.map((project, index) => (
+    {featuredProjects.map((project, index) => (
       <a href={project.link} key={project.title}>
         <div>
           <h3>{project.title}</h3>
           <p>{summaries[index]}</p>
         </div>
 
-        <span>{project.metrics[0]}</span>
+        <span>{project.details[0]}</span>
         <ArrowRightIcon class="diagonal" />
       </a>
     ))}
@@ -166,7 +169,7 @@ export const VariantA = component$(() => (
 
 export const VariantB = component$(() => {
   const selected = useSignal(0);
-  const project = PROJECTS[selected.value];
+  const project = featuredProjects[selected.value];
 
   return (
     <main class="source">
@@ -196,14 +199,14 @@ export const VariantB = component$(() => {
           <div key={project.link} class="enter" aria-live="polite">
             <div class="feature-label">
               Open source
-              <span>0{selected.value + 1} / 0{PROJECTS.length}</span>
+              <span>0{selected.value + 1} / 0{featuredProjects.length}</span>
             </div>
 
             <h1 class={{ compact: selected.value !== 0 }}>{names[selected.value]}</h1>
             <p>{summaries[selected.value]}</p>
 
             <div class="metrics">
-              {project.metrics.map(metric => <span key={metric}>{metric}</span>)}
+              {project.details.map(detail => <span key={detail}>{detail}</span>)}
             </div>
 
             <a href={project.link} class="action">
@@ -217,7 +220,7 @@ export const VariantB = component$(() => {
         </div>
 
         <div class="selector" role="group" aria-label="Select a project">
-          {PROJECTS.map((item, index) => (
+          {featuredProjects.map((item, index) => (
             <button
               key={item.title}
               aria-pressed={selected.value === index}

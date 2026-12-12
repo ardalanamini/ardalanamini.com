@@ -1,8 +1,9 @@
 import { component$, useSignal, useStyles$ } from "@builder.io/qwik";
-import { EXPERIENCES, PROFILE, PROJECTS, SOCIAL_LINKS } from "~/content/home";
+import { EXPERIENCES, PROFILE, REPOSITORIES, SOCIAL_LINKS } from "~/content/home";
 import { ArrowRightIcon } from "~/icons/arrow-right";
 import styles from "./index-page.css?inline";
 import { ProfileSections } from "./profile";
+import { featuredProjects } from "./variants";
 
 export const VariantM = component$(() => {
   useStyles$(styles);
@@ -47,10 +48,10 @@ export const VariantM = component$(() => {
         <p>
           I also write tools for developers. My projects include
           {" "}
-          <a href={PROJECTS.find(project => project.title === "Foxify")?.link}>Foxify</a>
+          <a href={REPOSITORIES.foxify.link}>Foxify</a>
           , a web framework for Node.js, and a
           {" "}
-          <a href={PROJECTS.find(project => project.title === "GitHub Automatic Changelog")?.link}>GitHub Action</a>
+          <a href={REPOSITORIES.changelog.link}>GitHub Action</a>
           {" "}
           that turns commit messages into release notes.
         </p>
@@ -64,7 +65,7 @@ export const VariantM = component$(() => {
 
           <a href="#projects">
             Projects
-            <span>{PROJECTS.length} repositories</span>
+            <span>{featuredProjects.length} repositories</span>
             <ArrowRightIcon class="down" />
           </a>
 

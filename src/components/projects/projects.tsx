@@ -9,8 +9,8 @@ export const Projects = component$(() => {
   const selected = useSignal(PROJECTS[0].title);
   const term = query.value.replaceAll(/[\s·]+/gu, " ").trim()
     .toLowerCase();
-  const matches = PROJECTS.filter(({ title, description, tech, metrics }) => (
-    [title, description, ...tech, ...metrics].join(" ").toLowerCase()
+  const matches = PROJECTS.filter(({ title, description, tech, details }) => (
+    [title, description, ...tech, ...details].join(" ").toLowerCase()
       .includes(term)
   ));
   const current = matches.find(project => project.title === selected.value) ?? matches.at(0);
@@ -74,7 +74,7 @@ export const Projects = component$(() => {
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
                   <p class="crt-tools">{project.tech.join(" · ")}</p>
-                  <small>{project.metrics.join(" · ")}</small>
+                  <small>{project.details.join(" · ")}</small>
 
                   <a
                     class="crt-link"

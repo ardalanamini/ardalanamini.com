@@ -56,7 +56,7 @@ export function renderHomeMarkdown(): string {
           children: [link(project.title, project.link)],
         },
         paragraph(project.description),
-        paragraph(project.metrics.join(" · ")),
+        paragraph(project.details.join(" · ")),
         paragraph(project.tech.join(", ")),
       ]),
       heading(2, SECTIONS.experience.title),

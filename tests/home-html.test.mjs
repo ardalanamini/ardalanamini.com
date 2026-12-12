@@ -109,3 +109,11 @@ test("Get in touch offers Say hello by email and three labeled social links", ()
     ["Telegram", "https://t.me/ardalanamini"],
   ]);
 });
+
+test("the footer keeps the copyright and offers Back to top as a button", () => {
+  const footer = html.match(/<footer\b[^>]*>(.*?)<\/footer>/su)?.[1];
+  assert.ok(footer);
+  assert.match(labelText(footer), /© \d{4} ARDALAN_AMINI\s*\/\/ ALL RIGHTS RESERVED/u);
+  assert.match(footer, /<button [^>]*aria-label="Back to top"/u);
+  assert.ok(!destinations(footer).includes("#top"));
+});

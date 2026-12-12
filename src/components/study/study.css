@@ -13,7 +13,7 @@
     font: 16px/1.5 "Inter", "Helvetica Neue", Arial, sans-serif;
     letter-spacing: -.018em;
 
-    & :is(.study-header, .study-scene, .chapter, footer) { width: var(--page-width); margin-inline: auto; }
+    & :is(.study-header, .study-scene, .chapter) { width: var(--page-width); margin-inline: auto; }
     & :is(a, button) { cursor: pointer; }
     & :is(a, button):hover { color: var(--accent); }
     & :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
@@ -133,17 +133,6 @@
     & h2 + p { width: 80%; font-size: 15px; text-wrap: pretty; }
     & p.skills { max-width: none; color: var(--accent); font: 14px/1.6 var(--mono); text-wrap: balance; }
 
-    & footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding-block: 28px;
-      color: var(--muted);
-      font: 13px var(--mono);
-    }
-    & footer a { padding-block: 14px; white-space: nowrap; }
-
     @media (prefers-reduced-motion: no-preference) {
       & .study-scene { animation: study-enter .5s ease-out; }
       & :is(a, button) { transition: color .2s, background-color .2s, transform .2s; }
@@ -172,7 +161,6 @@
       & .study-header .social-links { gap: 0; }
       & .study-header .social-links a { width: 44px; justify-content: center; }
       & .study-header .social-links span { display: none; }
-      & footer { flex-direction: column; align-items: start; gap: 12px; font-size: 11px; }
     }
 
     @media (max-width: 560px) {

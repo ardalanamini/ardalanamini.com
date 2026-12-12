@@ -34,6 +34,11 @@
       &:nth-child(3) { left: 81%; top: 55%; }
     }
 
+    @media (max-width: 740px) {
+      & .sunset { height: calc(350px + env(safe-area-inset-bottom)); }
+      & .social-links a:nth-child(2) { top: calc(74% - env(safe-area-inset-bottom)); }
+    }
+
     @media (max-width: 560px) {
       & .chapter { padding-top: 32px; }
       & h2 { font-size: min(14vw, 54px); }

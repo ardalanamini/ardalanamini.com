@@ -1,0 +1,102 @@
+.study {
+  --ink: #2e231b;
+  --paper: #fff8e9;
+  --muted: #655143;
+  --accent: #ac3716;
+
+  & .study-cover { display: flex; flex-direction: column; min-height: 100svh; }
+  & .study-home { font: 600 16px var(--mono); letter-spacing: -.055em; }
+  & .study-cover header nav { gap: 26px; }
+  & .study-cover header nav a { gap: 7px; }
+  & .study-cover header nav svg { width: 22px; height: 22px; }
+
+  & .study-scene {
+    flex: 1;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 37% 63%;
+    padding-block: 40px max(100px, 13svh);
+  }
+  & .study-intro h1 {
+    font: bold clamp(80px, 8.8vw, 142px)/.87 Georgia, "Times New Roman", serif;
+    letter-spacing: -.055em;
+  }
+  & .study-intro small { display: block; font: 500 .23em/1.4 var(--mono); letter-spacing: -.06em; margin-bottom: .55em; }
+  & .study-intro h1 span { color: #d94b17; }
+  & .study-intro p { margin: 26px 0 32px; max-width: 34ch; color: var(--muted); font-size: clamp(16px, 1.27vw, 20px); text-wrap: pretty; }
+  & .study-intro div, & .study-intro a { display: flex; gap: 28px; align-items: center; }
+  & .study-intro a { min-height: 48px; gap: 10px; font-weight: 600; }
+  & .study-intro a svg { width: 20px; height: 20px; }
+  & .study-mail, & .study-map a {
+    color: var(--ink);
+    background: #ffbf4b;
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    box-shadow: 0 4px var(--ink);
+  }
+  & .study-mail { padding-inline: 20px; }
+  & .study-mail:hover, & .study-map a:hover, & .study-map a:focus-visible {
+    transform: translateY(-4px);
+    color: var(--ink);
+    background: #ffcf67;
+  }
+  & .study-mail:active, & .study-map a:active { transform: translateY(3px); box-shadow: 0 1px var(--ink); }
+
+  & .study-map {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    background: var(--paper) url(./room.webp) center / contain no-repeat;
+    background-blend-mode: multiply;
+  }
+  & .study-map a {
+    position: absolute;
+    translate: -50% -100%;
+    background: #fffcee;
+    font: 600 clamp(12px, 1vw, 15px)/1 var(--mono);
+    letter-spacing: -.035em;
+    padding: .7em .85em;
+    white-space: nowrap;
+  }
+  & .study-map a::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+  }
+  & .study-map a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    translate: -50% 0;
+    width: 16px;
+    height: 11px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 75% 35%, 75% 70%, 60% 70%, 60% 100%, 40% 100%, 40% 70%, 25% 70%, 25% 35%, 0 35%);
+  }
+  & .study-map a[href="#projects"] { left: 37%; top: 37%; }
+  & .study-map a[href="#experience"] { left: 67%; top: 16%; }
+  & .study-map a[href="#stack"] { left: 84%; top: 52%; }
+
+  @media (max-width: 860px) {
+    & .study-scene { display: flex; flex-direction: column; justify-content: center; gap: 40px; padding-block: 24px 98px; }
+    & .study-intro { text-align: center; }
+    & .study-intro h1 { font-size: min(13vw, 94px); }
+    & .study-intro small { font-size: clamp(18px, 3vw, 24px); }
+    & .study-intro p { max-width: 42ch; margin: 20px auto 24px; text-wrap: balance; }
+    & .study-intro div { justify-content: center; }
+    & .study-map { width: min(100%, 600px); }
+  }
+
+  @media (max-width: 560px) {
+    & .study-cover header nav { gap: 0; }
+    & .study-cover header nav a { width: 40px; justify-content: center; }
+    & .study-cover header nav span { display: none; }
+    & .study-home { font-size: 14px; gap: 8px; }
+    & .study-map { width: 106%; }
+    & .study-map a { font-size: 11px; padding: 7px; }
+    & .study-map a[href="#experience"] { top: 11%; }
+    & .study-map a[href="#projects"] { left: 30%; }
+    & .study-intro div { gap: 20px; }
+    & .study-mail { padding-inline: 14px; }
+  }
+}

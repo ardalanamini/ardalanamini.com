@@ -1,0 +1,125 @@
+.book {
+  --paper: #fcf8eb;
+  --ink: #182744;
+  --muted: #545a69;
+  --accent: #134ca4;
+}
+.book-desk {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 44px max(20px, 6vw) 100px;
+  background:
+    repeating-linear-gradient(96deg, #10164008 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(5deg, #ffffff08 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, #81a6a0, #507c78);
+}
+.book-pages {
+  --pad: min(4.5vw, 64px);
+  --face: Georgia, "Times New Roman", serif;
+  --dots: radial-gradient(#515d7845 .8px, transparent 1px) 50% / 17px 17px var(--paper);
+  position: relative;
+  width: min(100%, 1110px);
+  min-height: clamp(548px, 75svh, 730px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--dots);
+  border-radius: 8px 16px 16px 8px;
+  box-shadow: 0 1px #97896d, 0 4px #d5cdb6, 0 5px #998e7a, 0 8px #c7bda2,
+    0 9px 0 5px #202838, 0 3px 0 6px #293344, 0 18px 18px #14332d6b, 8px 38px 40px #00120e50;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(90deg, #635b4212, transparent 6%, #fff9 37%, #86672e13 47%, #4a372922 49%,
+      #25180854 50%, #51391425 50.4%, #78501212 53%, #ffffff52 60%, transparent 84%, #5c481317);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    right: 7%;
+    top: -4px;
+    width: 26px;
+    height: clamp(48px, 8svh, 80px);
+    background: linear-gradient(90deg, #a73519, #e04b2d 20% 80%, #b6321c);
+    clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+  }
+  & svg { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  & .book-person, & nav {
+    position: relative;
+    padding: 50px var(--pad);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  & .book-person { align-items: center; text-align: center; }
+  & h1 { font: 400 min(5vw, 66px)/1 var(--face); letter-spacing: -.06em; margin-block: 32px 24px; }
+  & h1 svg { margin-top: .04em; width: 100%; }
+  & p { max-width: 35ch; text-wrap: balance; font-size: clamp(16px, 1.3vw, 20px); }
+  & nav { padding-top: 90px; }
+  & h2 { font: italic clamp(36px, 3.8vw, 54px)/1 var(--face); letter-spacing: -.045em; margin-bottom: 26px; }
+  & .book-plane { position: absolute; right: 18%; top: 9%; width: 26%; stroke-width: 1.8; }
+  & a {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1vw, 18px);
+    min-height: clamp(54px, 7.5svh, 76px);
+    font: 400 clamp(23px, 2.1vw, 32px)/1.3 var(--face);
+    letter-spacing: -.03em;
+  }
+  & a svg { width: 1em; stroke-width: 1.5; }
+  & a span {
+    background: linear-gradient(177deg, transparent 12%, #ffda5e90 24% 78%, transparent 84%) 0 / 0% 100% no-repeat;
+    transition: background-size .2s ease-out;
+  }
+  & a:is(:hover, :focus-visible) span { background-size: 100% 100%; }
+  & i { flex: 1; border-bottom: 2px dotted #26355159; margin-top: .42em; }
+  & small { color: var(--accent); font: 500 .63em var(--mono); }
+}
+.book-snapshot {
+  position: relative;
+  width: min(100%, 414px);
+  & svg { position: absolute; inset: 0; width: 100%; }
+  & div {
+    position: relative;
+    width: 49%;
+    aspect-ratio: 4/5;
+    margin: 0 auto;
+    rotate: -6deg;
+    background: url(./print.webp) center / cover #b9cfdd;
+    background-blend-mode: multiply;
+    border: 9px solid #fffcf6;
+    box-shadow: -1px 2px 4px #402c2040, 2px 5px 9px #3c2f2620;
+  }
+  & div::before {
+    content: "";
+    position: absolute;
+    left: 15%;
+    top: -12%;
+    width: 70%;
+    height: 16%;
+    rotate: 10deg;
+    background: repeating-linear-gradient(2deg, #f2d06eaa 0 2px, #eec755aa 2px 3px);
+    clip-path: polygon(0 0,100% 0,98% 25%,100% 50%,97% 75%,100% 100%,0 100%,2% 75%,0 50%,3% 25%);
+  }
+}
+@media (max-width: 720px) {
+  .book-desk { padding: 26px 20px 96px; }
+  .book-pages {
+    max-width: 460px;
+    grid-template-columns: 1fr;
+    &::before { background: linear-gradient(90deg, #48361e29, transparent 6%); }
+    &::after { width: 17px; height: 40px; }
+    & .book-person { padding: 32px 16px 20px; }
+    & .book-snapshot { width: min(72%, 238px); }
+    & .book-snapshot div { border-width: 5px; }
+    & h1 { font-size: min(12vw, 54px); margin-block: 20px 10px; }
+    & p { font-size: 15px; }
+    & nav { padding: 24px 0; margin-inline: 8%; border-top: 1px solid var(--rule); }
+    & .book-plane { width: 70px; right: 0; top: 10px; }
+    & h2 { font-size: 29px; margin-bottom: 10px; }
+    & a { min-height: 46px; font-size: 22px; }
+  }
+}

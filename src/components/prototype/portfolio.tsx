@@ -1,9 +1,19 @@
-// Throwaway comparison on /?variant=A, B or C. Should the page lead with Ardalan, his code or his career?
+// Throwaway homepage study on /?variant=D through M. How should Ardalan introduce himself? A–C are the first round.
 import { $, component$, useOnWindow, useStyles$ } from "@builder.io/qwik";
 import { useLocation, useNavigate } from "@builder.io/qwik-city";
 import { ArrowLeftIcon } from "~/icons/arrow-left";
 import { ArrowRightIcon } from "~/icons/arrow-right";
+import { VariantI } from "./book";
+import { VariantF } from "./desktop";
+import { VariantG } from "./dusk";
+import { VariantM } from "./index-page";
+import { VariantK } from "./interview";
+import { VariantH } from "./letter";
+import { VariantE } from "./orbit";
+import { VariantL } from "./pass";
 import styles from "./portfolio.css?inline";
+import { VariantD } from "./poster";
+import { VariantJ } from "./study";
 import { VariantA, VariantB, VariantC } from "./variants";
 
 const variants = [
@@ -21,6 +31,56 @@ const variants = [
     key : "C",
     name: "Résumé",
     page: VariantC,
+  },
+  {
+    key : "D",
+    name: "Poster",
+    page: VariantD,
+  },
+  {
+    key : "E",
+    name: "Orbit",
+    page: VariantE,
+  },
+  {
+    key : "F",
+    name: "Desktop",
+    page: VariantF,
+  },
+  {
+    key : "G",
+    name: "Dusk",
+    page: VariantG,
+  },
+  {
+    key : "H",
+    name: "Letter",
+    page: VariantH,
+  },
+  {
+    key : "I",
+    name: "Sketchbook",
+    page: VariantI,
+  },
+  {
+    key : "J",
+    name: "Study",
+    page: VariantJ,
+  },
+  {
+    key : "K",
+    name: "Interview",
+    page: VariantK,
+  },
+  {
+    key : "L",
+    name: "Pass",
+    page: VariantL,
+  },
+  {
+    key : "M",
+    name: "Index",
+    page: VariantM,
   },
 ];
 
@@ -55,6 +115,21 @@ const PrototypeSwitcher = component$(({ index }: { index: number; }) => {
       <span aria-live="polite" aria-atomic="true">
         <b>{variants[index].key}</b>
         {variants[index].name}
+
+        <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+          <path stroke="currentColor" stroke-width="1.5" d="m1 2 5 5 5-5" />
+        </svg>
+
+        <select
+          aria-label="Choose design"
+          onChange$={async (_, select) => cycle(select.selectedIndex - index)}
+        >
+          {variants.map(variant => (
+            <option key={variant.key} value={variant.key} selected={variant.key === variants[index].key}>
+              {`${ variant.key } · ${ variant.name }`}
+            </option>
+          ))}
+        </select>
       </span>
 
       <button aria-label="Next design" onClick$={async () => cycle(1)}>

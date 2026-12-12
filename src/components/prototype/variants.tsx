@@ -32,7 +32,7 @@ const Socials = component$(() => (
   </div>
 ));
 
-const Projects = component$(() => (
+export const Projects = component$(() => (
   <div class="repositories">
     {PROJECTS.map((project, index) => (
       <a href={project.link} key={project.title}>
@@ -81,7 +81,7 @@ const Stack = component$(() => (
   </dl>
 ));
 
-const Background = component$(() => (
+export const Background = component$(() => (
   <>
     <section class="block-inner" id="experience">
       <h2>Experience</h2>
@@ -93,7 +93,7 @@ const Background = component$(() => (
       <Stack />
     </section>
 
-    <footer class="block-inner">
+    <footer class="block-inner" id="contact">
       <a href={email}>
         Get in touch
         <ArrowRightIcon class="diagonal" />

@@ -1,0 +1,43 @@
+.prototype #resume {
+  position: relative;
+  padding-bottom: 96px;
+  font-family: "Inter", sans-serif;
+  & .resume-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 24px; color: var(--accent); }
+  & h3 + p { margin-top: 12px; }
+  & .resume-links a:hover { text-decoration: underline; }
+  & footer { padding-bottom: 28px; }
+  & .return-link { display: block; width: fit-content; margin: auto; padding-block: 12px; }
+}
+
+@media print {
+  body:has(.prototype #resume), .prototype main:has(#resume) { background: white; color: black; min-height: auto; }
+  body:has(.prototype #resume) #qwik-inspector-info-popup { display: none !important; }
+  .prototype:has(#resume) {
+    & > :not(main), & main > :not(#resume), & #resume :is(button, footer, .return-link, svg),
+    & #resume section:first-child h2, & #resume .repositories span { display: none; }
+    & #resume {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      font: 10pt/1.3 Arial, sans-serif;
+      --muted: #333;
+      --ink: black;
+      --accent: #222;
+    }
+    & #resume #projects { order: 1; }
+    & #resume #stack { order: 2; }
+    & #resume section { display: block; border: 0; padding: 0; width: 100%; }
+    & #resume h2 { font: bold 14pt Arial; margin: 14px 0 8px; border-bottom: 1px solid; }
+    & #resume h3, & #resume strong, & #resume dt { font: bold 11pt Arial; letter-spacing: normal; margin: 0; }
+    & #resume section:first-child h3 { font-size: 20pt; }
+    & #resume :is(p, small, dd, .resume-links) { margin-block: 2px; font: inherit; }
+    & #resume :is(details, .tools div, .repositories a) { padding: 3px 0; break-inside: avoid; border: 0; }
+    & #resume :is(summary, .tools div) { display: flex; justify-content: space-between; gap: 4px; padding: 0; }
+    & #resume summary::after { content: none; }
+    & #resume details::details-content { content-visibility: visible; }
+    & #resume details div { margin: 0; padding: 0; }
+    & #resume details p, & #resume .repositories p { max-width: none; font: 9.5pt/1.25 Arial; }
+    & #resume strong { display: inline; margin-right: 12px; }
+    & #resume small { white-space: nowrap; }
+  }
+}

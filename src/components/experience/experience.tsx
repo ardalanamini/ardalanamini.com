@@ -85,7 +85,7 @@ export const Experience = component$(() => {
               key={job.company}
               class="group/role relative screen:pl-[calc(var(--marker-size)+clamp(16px,2.5vw,44px))]
                 screen:not-last:pb-[clamp(36px,4vw,64px)] screen:not-last:timeline-trail
-                motion-safe:data-[entrance=waiting]:opacity-0 entering:not-last:before:animate-draw
+                screen:motion-safe:data-[entrance=waiting]:opacity-0 entering:not-last:before:animate-draw
                 print:break-inside-avoid print:py-[2pt]"
             >
               <svg

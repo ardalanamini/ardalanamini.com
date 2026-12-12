@@ -66,8 +66,9 @@ export const TechStack = component$(() => {
           <div
             key={group.name}
             data-icon={group.icon}
-            class="screen:guide-icon tiles:guide-tile rows:guide-row motion-safe:data-[entrance=waiting]:opacity-0
-              entering:animate-rise print:flex print:justify-between print:break-inside-avoid print:py-[2pt]"
+            class="screen:guide-icon tiles:guide-tile rows:guide-row
+              screen:motion-safe:data-[entrance=waiting]:opacity-0 entering:animate-rise
+              print:flex print:justify-between print:break-inside-avoid print:py-[2pt]"
           >
             <dt
               class="screen:font-serif screen:leading-[1.2] font-bold screen:tracking-[-.04em] print:flex-none

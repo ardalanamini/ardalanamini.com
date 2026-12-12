@@ -85,6 +85,14 @@ export const TECH_STACK = [
 
 export const PROJECTS = [
   {
+    title      : "Diffest",
+    description: "A desktop app for reviewing Git changes. Compare branches, inspect commits, or review"
+      + " uncommitted work. Group files and mark them as viewed to pick up where you left off.",
+    tech   : ["Tauri", "Svelte", "Rust"],
+    details: ["Desktop app", "Dec 2026"],
+    link   : "https://github.com/ardalanaminidotcom/diffest",
+  },
+  {
     title      : "GitHub Automatic Changelog",
     description: "Turn commit messages into a changelog with a GitHub Action you can customize.",
     tech       : ["Node.js", "TypeScript", "GitHub Actions"],
@@ -97,14 +105,6 @@ export const PROJECTS = [
     tech       : ["Node.js", "TypeScript"],
     details    : ["API client", "Nov 2018"],
     link       : "https://github.com/ardalanamini/node-kutt",
-  },
-  {
-    title      : "Diffest",
-    description: "A desktop app for reviewing Git changes. Compare branches, inspect commits, or review"
-      + " uncommitted work. Group files and mark them as viewed to pick up where you left off.",
-    tech   : ["Tauri", "Svelte", "Rust"],
-    details: ["Desktop app", "Dec 2026"],
-    link   : "https://github.com/ardalanaminidotcom/diffest",
   },
   {
     title      : "Foxify",

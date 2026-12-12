@@ -65,16 +65,16 @@ test("the résumé lists four skills and offers a printable copy with contact li
   assert.deepEqual(destinations(resume), destinations(sectionHtml("connect")));
 });
 
-test("the project browser explains search and opens GitHub Automatic Changelog by default", () => {
+test("the project browser explains search and lists releases newest first with Diffest selected", () => {
   const projects = sectionHtml("projects");
   assert.match(projects, /<\/h2>\s*<p>Explore my open-source projects by name or technology\.<\/p>/u);
   assert.match(projects, /<input [^>]*type="search"/u);
 
   const folders = [...projects.matchAll(/<button [^>]*aria-pressed="(true|false)"[^>]*>(.*?)<\/button>/gsu)];
   assert.deepEqual(folders.map(([, pressed, label]) => [pressed, labelText(label)]), [
-    ["true", "GitHub Automatic Changelog"],
+    ["true", "Diffest"],
+    ["false", "GitHub Automatic Changelog"],
     ["false", "Kutt.it Node.js Client"],
-    ["false", "Diffest"],
     ["false", "Foxify"],
     ["false", "Prototyped.js"],
   ]);

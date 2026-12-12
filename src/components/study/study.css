@@ -20,10 +20,10 @@
     & .skip { position: fixed; top: -100px; z-index: 1; background: var(--paper); padding: 12px; }
     & .skip:focus { top: 8px; }
     & .down { rotate: 90deg; }
-    & .diagonal { rotate: -45deg; }
+    & .diagonal path { transform-origin: center; rotate: -45deg; }
 
     & .study-header, & .study-home, & .social-links, & .social-links a { display: flex; align-items: center; }
-    & .study-header { height: var(--header-height); justify-content: space-between; }
+    & .study-header { min-height: var(--header-height); flex-wrap: wrap; justify-content: space-between; }
     & .study-home { min-height: 44px; gap: 12px; font: 600 16px var(--mono); letter-spacing: -.055em; }
     & .social-links { gap: 26px; }
     & .social-links a { min-height: 44px; gap: 7px; font-size: 15px; font-weight: 500; }
@@ -33,7 +33,8 @@
       min-height: calc(100svh - var(--header-height));
       display: grid;
       align-items: center;
-      grid-template-columns: 37% 63%;
+      grid-template-columns: minmax(min-content, 35%) 1fr;
+      column-gap: 2%;
       padding-block: 40px max(100px, 13svh);
     }
     & .study-intro h1 {
@@ -50,6 +51,7 @@
       text-wrap: pretty;
     }
     & .study-intro div, & .study-intro a { display: flex; gap: 28px; align-items: center; }
+    & .study-intro div { flex-wrap: wrap; }
     & .study-intro a { min-height: 48px; gap: 10px; font-weight: 600; }
     & .study-intro a svg { width: 20px; height: 20px; }
     & .study-button, & .study-map a {
@@ -67,6 +69,7 @@
     & .study-button:active, & .study-map a:active { box-shadow: 0 1px var(--ink); }
 
     & .study-map {
+      --projects-y: 37%;
       position: relative;
       aspect-ratio: 3 / 2;
       background: var(--paper) url(./room.webp) center / contain no-repeat;
@@ -97,13 +100,17 @@
       background: inherit;
       clip-path: polygon(0 0, 100% 0, 100% 35%, 75% 35%, 75% 70%, 60% 70%, 60% 100%, 40% 100%, 40% 70%, 25% 70%, 25% 35%, 0 35%);
     }
-    & .study-map a[href="#projects"] { left: 37%; top: 37%; }
+    & .study-map a[href="#projects"] { left: 37%; top: var(--projects-y); }
     & .study-map a[href="#experience"] { left: 67%; top: 16%; }
-    & .study-map a[href="#tech-stack"] { left: 84%; top: 52%; }
+    & .study-map a[href="#tech-stack"] {
+      left: min(84%, 100% - 4.5em);
+      top: max(52%, var(--projects-y) + 3em);
+    }
 
     & .chapter {
       display: grid;
-      grid-template-columns: 32% minmax(0, 1fr);
+      grid-template-columns: minmax(min-content, 30%) minmax(0, 1fr);
+      column-gap: 2%;
       padding-block: clamp(56px, 7vw, 120px);
       border-top: 1px solid var(--rule);
     }
@@ -150,7 +157,7 @@
 
     @media (max-width: 1050px) {
       width: 90%;
-      & .chapter { grid-template-columns: 100%; row-gap: 36px; }
+      & .chapter { grid-template-columns: 100%; row-gap: 36px; overflow-wrap: anywhere; }
       & h2 + p { width: auto; }
     }
 
@@ -181,10 +188,11 @@
     @media (max-width: 560px) {
       & .study-home { font-size: min(4vw, 14px); gap: 6px; }
       & .study-home svg { width: 30px; }
+      & h2 { font-size: min(14vw, 40px); }
       & .resume-links a:first-child { width: 100%; }
       & .study-map { width: 104%; }
       & .study-map a { font-size: 12px; padding: 7px; }
-      & .study-map a[href="#experience"] { top: 11%; }
+      & .study-map a[href="#experience"] { top: min(11%, var(--projects-y) - 3em); }
       & .study-map a[href="#projects"] { left: 30%; }
       & .study-intro div { gap: 20px; }
       & .study-button { padding-inline: 14px; }

@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#f59e0b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-cpu-icon lucide-cpu"><path d="M12 20v2M12 2v2M17 20v2M17 2v2M2 12h2M2 17h2M2 7h2M20 12h2M20 17h2M20 7h2M7 20v2M7 2v2"/><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="8" height="8" x="8" y="8" rx="1"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <title>Ardalan Amini</title>
+  <path fill="#ffbd4b" d="M2 0h12v1h1v1h1v12h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/>
+  <path fill="#f37d32" d="M0 10h3V9h10v1h3v4h-1v1h-1v1H2v-1H1v-1H0z"/>
+  <path fill="#271810" d="M2 15h1v-1h1v-3H3V9H2V4h1V3h1V2h2V1h5v1h2v1h1v2h-1v7h-1v1h-2v1h1v1h1v1H2z"/>
+  <path fill="#6a321d" d="M3 5V4h1V3h3V2h1v1H7v1H5v1H4v2H3zm6-2h2v1H9z"/>
+  <path fill="#be5928" d="M4 3h2v1H4zM3 5h1v1H3z"/>
+  <path fill="#ffac60" d="M7 5h5v5h-1v1H8v-1H6V9H5V7h1V6h1zM3 8h2v2H4V9H3zm2 3h1v1h1v1h2v2H7v-1H5z"/>
+  <path fill="#da6b35" d="M5 7h1v3H5zm4 2h1v1H9zm-3 3h1v1h2v1H7v-1H6z"/>
+  <path fill="#171416" d="M4 6h11v1h-1v2h-3V7h-1v2H7V8H6V7H4z"/>
+  <path fill="#ffd581" d="M8 7h1v1H8zm4 0h1v1h-1z"/>
+  <path fill="#6a321d" d="M6 10h1v1h1v1h4v1H8v-1H7v-1H6zm3 0h3v1H9z"/>
+  <path fill="#ffbe76" d="M9 11h2v1H9z"/>
+  <path fill="#667322" d="M4 14h2v1h2v1H3v-1h1zm5 1h1v1H9z"/>
+</svg>

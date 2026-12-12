@@ -1,4 +1,4 @@
-import { $, component$, useOnDocument, useSignal, useStyles$, useTask$ } from "@builder.io/qwik";
+import { $, component$, useOnDocument, useSignal, useTask$ } from "@builder.io/qwik";
 import { Contact } from "~/components/contact/contact";
 import { Experience } from "~/components/experience/experience";
 import { Footer } from "~/components/footer/footer";
@@ -8,10 +8,8 @@ import { Projects } from "~/components/projects/projects";
 import { Resume } from "~/components/resume/resume";
 import { TechStack } from "~/components/tech-stack/tech-stack";
 import { observeEntrances } from "./motion";
-import styles from "./study.css?inline";
 
 export const Study = component$(() => {
-  useStyles$(styles);
   const root = useSignal<HTMLElement>();
   const ready = useSignal(false);
 
@@ -36,11 +34,17 @@ export const Study = component$(() => {
   });
 
   return (
-    <div class="study" id="top" ref={root}>
-      <a class="skip" href="#content">Skip to content</a>
+    <div class="study [--stagger:0ms]" id="top" ref={root}>
+      <a
+        class="fixed -top-25 left-[calc((100%-var(--page-width))/2)] z-1 bg-paper p-3 focus:top-2 print:hidden"
+        href="#content"
+      >
+        Skip to content
+      </a>
+
       <Header />
 
-      <main id="content">
+      <main id="content" class="print:flex print:flex-col">
         <Hero />
         <Resume />
         <Projects />

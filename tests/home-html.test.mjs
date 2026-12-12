@@ -37,7 +37,7 @@ test("the homepage links directly to each section and every fragment has a targe
 });
 
 test("the introduction connects backend work to the range of open-source projects", () => {
-  const intro = html.match(/<\/h1>\s*<p>([^<]+)<\/p>/u)?.[1];
+  const intro = html.match(/<\/h1>\s*<p\b[^>]*>([^<]+)<\/p>/u)?.[1];
   assert.equal(intro, "I’m a senior software engineer and team lead. I’ve built backends for payroll and payments."
   + " My open-source projects range from a Node.js framework to a Git review app.");
 });
@@ -67,7 +67,7 @@ test("the résumé lists four skills and offers a printable copy with contact li
 
 test("the project browser explains search and lists releases newest first with Diffest selected", () => {
   const projects = sectionHtml("projects");
-  assert.match(projects, /<\/h2>\s*<p>Explore my open-source projects by name or technology\.<\/p>/u);
+  assert.match(projects, /<\/h2>\s*<p\b[^>]*>Explore my open-source projects by name or technology\.<\/p>/u);
   assert.match(projects, /<input [^>]*type="search"/u);
 
   const folders = [...projects.matchAll(/<button [^>]*aria-pressed="(true|false)"[^>]*>(.*?)<\/button>/gsu)];

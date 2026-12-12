@@ -1,0 +1,69 @@
+@theme inline {
+  --ease-settle: cubic-bezier(.22, .76, .23, 1);
+  --ease-spring: cubic-bezier(.22, 1.46, .45, 1);
+  --animate-hop: study-hop .48s steps(7) backwards;
+  --animate-nap: study-nap 1.65s steps(12) infinite;
+  --animate-steam: study-steam 1.9s ease-in-out infinite;
+  --animate-print: study-pop .45s var(--ease-spring) backwards;
+  --animate-stamp: study-stamp .44s steps(8) backwards;
+  --animate-boot: crt-boot .5s steps(9) backwards;
+  --animate-beam: crt-beam .25s ease-out;
+  --animate-scan: crt-scan .4s steps(8) backwards;
+  --animate-led: crt-led .6s steps(2) 2;
+  --animate-marker: study-pop .44s var(--ease-spring) var(--stagger) backwards;
+  --animate-slide: timeline-slide .55s var(--ease-settle) var(--stagger) backwards;
+  --animate-draw: timeline-draw .72s var(--ease-settle) var(--stagger) backwards;
+  --animate-rise: guide-rise .55s var(--ease-settle) var(--stagger) backwards;
+
+  @keyframes study-hop {
+    0% { opacity: var(--start-opacity, 0); transform: translateY(12px) scale(.86); }
+    45% { opacity: 1; transform: translateY(-7px); }
+    78% { transform: translateY(2px); }
+  }
+  @keyframes study-nap {
+    0% { opacity: 0; transform: translateY(6px) scale(.8); }
+    24%, 70% { opacity: 1; }
+    100% { opacity: 0; transform: translate(10px,-24px) scale(1.25); }
+  }
+  @keyframes study-steam {
+    0% { opacity: 0; transform: translateY(18%) scale(.5); }
+    28% { opacity: .92; }
+    55% { opacity: .7; transform: translate(-12%, -26%) scale(1); }
+    100% { opacity: 0; transform: translate(32%, -88%) scale(1.25); }
+  }
+  @keyframes study-pop {
+    from { transform: scale(.67); opacity: var(--start-opacity, 0); }
+    68% { opacity: 1; }
+  }
+  @keyframes crt-boot {
+    0%, 100% { opacity: var(--cover-opacity, 1); }
+    0% { mask-size: 100% 100%, 28% 2%; }
+    45% { mask-size: 100% 100%, 100% 2%; }
+    100% { mask-size: 100% 100%, 100% 100%; }
+  }
+  @keyframes crt-beam {
+    0%, 75% { background-color: var(--beam, #a2ffb4); }
+  }
+  @keyframes crt-scan {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes crt-led {
+    15%, 75% { opacity: 1; filter: brightness(1.4); }
+    50% { opacity: .25; }
+  }
+  @keyframes timeline-slide {
+    from { opacity: 0; transform: translateX(-16px); }
+  }
+  @keyframes timeline-draw {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes guide-rise {
+    from { opacity: 0; transform: translateY(22px); }
+  }
+  @keyframes study-stamp {
+    0% { transform: scale(1.13) rotate(5deg); opacity: 0; }
+    75% { transform: scale(.97); opacity: 1; }
+  }
+}

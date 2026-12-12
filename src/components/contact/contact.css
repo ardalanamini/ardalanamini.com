@@ -29,9 +29,6 @@
       background: linear-gradient(var(--paper), transparent 37%), url(./sunset.webp) center 55% / cover;
     }
     & .social-links a {
-      font-size: clamp(13px, 1.1vw, 16px);
-      letter-spacing: -.04em;
-      padding: 0 13px;
       &:first-child { left: 18%; top: 58%; }
       &:nth-child(2) { left: 52%; top: 85%; }
       &:nth-child(3) { left: 81%; top: 55%; }
@@ -41,11 +38,7 @@
       & .chapter { padding-top: 32px; }
       & h2 { font-size: min(14vw, 54px); }
       & p { margin-top: 12px; font-size: 15px; }
-      & .social-links svg { width: 19px; height: 19px; }
       & .social-links a {
-        padding-inline: 8px;
-        font-size: 12px;
-        gap: 4px;
         &:first-child { left: max(19%, 52px); top: 51%; }
         &:nth-child(3) { left: min(80%, 100% - 58px); top: 56%; }
       }

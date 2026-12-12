@@ -41,14 +41,12 @@ export const Resume = component$(() => {
         </div>
       </div>
 
-      <div class="desk-printer">
+      <div class="study-map desk-printer">
         <button type="button" onClick$={() => globalThis.print()}>
-          <span class="study-button">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM16 11h3" />
-            </svg>
-            Print or save PDF
-          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM16 11h3" />
+          </svg>
+          Print or save PDF
         </button>
       </div>
     </section>

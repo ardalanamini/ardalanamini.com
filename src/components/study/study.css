@@ -54,7 +54,7 @@
     & .study-intro div { flex-wrap: wrap; }
     & .study-intro a { min-height: 48px; gap: 10px; font-weight: 600; }
     & .study-intro a svg { width: 20px; height: 20px; }
-    & .study-button, & .study-map a {
+    & .study-button, & .study-map :is(a, button) {
       color: var(--ink);
       background: #ffbf4b;
       border: 2px solid var(--ink);
@@ -62,11 +62,11 @@
       box-shadow: 0 4px var(--ink);
     }
     & .study-button { min-height: 48px; padding-inline: 20px; font-weight: 600; }
-    & .study-button:hover, & .study-map a:hover, & .study-map a:focus-visible {
+    & .study-button:hover, & .study-map :is(a, button):is(:hover, :focus-visible) {
       color: var(--ink);
       background: #ffcf67;
     }
-    & .study-button:active, & .study-map a:active { box-shadow: 0 1px var(--ink); }
+    & .study-button:active, & .study-map :is(a, button):active { box-shadow: 0 1px var(--ink); }
 
     & .study-map { position: relative; }
     & .study-scene .study-map {
@@ -75,7 +75,7 @@
       background: var(--paper) url(./room.webp) center / contain no-repeat;
       background-blend-mode: multiply;
     }
-    & .study-map a {
+    & .study-map :is(a, button) {
       position: absolute;
       translate: -50% -100%;
       background: #fffcee;
@@ -84,12 +84,22 @@
       padding: .7em .85em;
       white-space: nowrap;
     }
+    & .study-map :is(.social-links a, button) {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 7px;
+      font-size: clamp(13px, 1.1vw, 16px);
+      letter-spacing: -.04em;
+      padding: 0 13px;
+      & svg { width: 22px; height: 22px; }
+    }
     & .study-map > a::before {
       content: "";
       position: absolute;
       inset: -9px;
     }
-    & .study-map a::after, & .desk-printer .study-button::after {
+    & .study-map :is(a, button)::after {
       content: "";
       position: absolute;
       left: 50%;
@@ -137,8 +147,8 @@
     @media (prefers-reduced-motion: no-preference) {
       & .study-scene { animation: study-enter .5s ease-out; }
       & :is(a, button) { transition: color .2s, background-color .2s, transform .2s; }
-      & .study-button:hover, & .study-map a:is(:hover, :focus-visible) { transform: translateY(-4px); }
-      & .study-button:active, & .study-map a:active { transform: translateY(3px); }
+      & .study-button:hover, & .study-map :is(a, button):is(:hover, :focus-visible) { transform: translateY(-4px); }
+      & .study-button:active, & .study-map :is(a, button):active { transform: translateY(3px); }
     }
 
     @media (max-width: 1050px) {
@@ -171,6 +181,12 @@
       & h2 { font-size: min(14vw, 40px); }
       & .study-scene .study-map { width: 104%; }
       & .study-map > a { font-size: 12px; padding: 7px; }
+      & .study-map :is(.social-links a, button) {
+        padding-inline: 8px;
+        font-size: 12px;
+        gap: 4px;
+        & svg { width: 19px; height: 19px; }
+      }
       & .study-map a[href="#experience"] { top: min(11%, var(--projects-y) - 3em); }
       & .study-map a[href="#projects"] { left: 30%; }
       & .study-intro div { gap: 20px; }

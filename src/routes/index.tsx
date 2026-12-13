@@ -1,9 +1,11 @@
 import type { DocumentHead } from "@builder.io/qwik-city";
+import { illustrationHead } from "~/components/study/illustrations";
 import { PROFILE } from "~/content/home";
 
 export { Study as default } from "~/components/study/study";
 
-export const head: DocumentHead = {
+export const head: DocumentHead = ({ url }) => ({
+  ...illustrationHead(url.hostname),
   title: PROFILE.name,
   meta : [
     {
@@ -55,4 +57,4 @@ export const head: DocumentHead = {
       content : PROFILE.name,
     },
   ],
-};
+});

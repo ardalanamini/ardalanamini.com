@@ -9,6 +9,74 @@ function destinations(markup) {
 
 const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 const links = destinations(html);
+const preloads = html.match(/<link [^>]*rel="preload"[^>]*>/gu) ?? [];
+const stylesheet = html.match(/<link [^>]*rel="stylesheet"[^>]*href="([^"]+)"/u)?.[1];
+assert.ok(stylesheet);
+const css = await readFile(new URL(`../dist${ stylesheet }`, import.meta.url), "utf8");
+
+test("the homepage preloads the same room candidates it paints at each screen size", () => {
+  const images = preloads.filter(link => link.includes('as="image"'));
+  const ranges = new Set([
+    "screen and (width <= 410px)",
+    "screen and (410px < width <= 466px)",
+    "screen and (466px < width <= 1050px)",
+    "screen and (1050px < width <= 1400px)",
+    "screen and (1400px < width)",
+  ]);
+  assert.equal(images.length, ranges.size);
+  for (const link of images) {
+    assert.match(link, /fetchpriority="high"/iu);
+    assert.doesNotMatch(link, / href=/u);
+    const media = link.match(/media="([^"]+)"/u)?.[1].replaceAll("&lt;", "<");
+    const candidates = link.match(/imagesrcset="([^"]+)"/u)?.[1];
+    assert.ok(media && candidates);
+    assert.ok(ranges.delete(media), `Unexpected or duplicate preload for ${ media }`);
+    const options = candidates.split(", ").map((candidate) => {
+      const [url, density] = candidate.split(" ");
+      assert.ok(url.endsWith("-room.webp"));
+      return `url(${ url }) ${ density }`;
+    });
+    assert.ok(html.includes(`@media ${ media }{.study{--background-image-room:image-set(${ options.join(",") })}}`), media);
+  }
+});
+
+test("the study requests only the approved Cloudflare widths and keeps the original illustrations", async () => {
+  const widths = {
+    "study/room"                : ["576", "768", "960", "1152"],
+    "resume/printer"            : ["384", "768"],
+    "tech-stack/guide"          : ["384", "512", "640", "768"],
+    "tech-stack/books-and-tools": ["384", "512", "640", "768"],
+    "contact/sunset"            : ["1200", "1440"],
+  };
+  const actual = new Set(html.match(/\/cdn-cgi\/image\/[^\s)"]+/gu));
+  const originals = css.match(/\/assets\/[\w-]+\.webp/gu) ?? [];
+  const expected = new Set();
+  await Promise.all(Object.entries(widths).map(async ([source, sizes]) => {
+    const name = source.split("/")[1];
+    const original = originals.find(url => url.endsWith(`-${ name }.webp`));
+    assert.ok(original, name);
+    assert.ok(html.includes(`url(${ original })`), name);
+    assert.deepEqual(
+      await readFile(new URL(`../dist${ original }`, import.meta.url)),
+      await readFile(new URL(`../src/components/${ source }.webp`, import.meta.url)),
+      name,
+    );
+    for (const width of sizes) expected.add(`/cdn-cgi/image/width=${ width },format=auto,onerror=redirect${ original }`);
+  }));
+  assert.deepEqual(actual, expected);
+});
+
+test("the homepage serves fonts on demand from local assets", () => {
+  assert.ok(!/fonts\.(?:googleapis|gstatic)\.com/u.test(html + css));
+
+  assert.ok(!preloads.some(link => link.includes('as="font"')));
+  const faces = css.match(/@font-face\s*\{[^}]*\}/gu) ?? [];
+  for (const family of ["Inter", "JetBrains Mono"]) assert.ok(faces.some(face => face.includes(family)), family);
+  for (const face of faces) {
+    assert.match(face, /src:\s*url\(["']?\/assets\/[^)]+\.woff2/u);
+    assert.match(face, /font-display:\s*swap/u);
+  }
+});
 
 function sectionHtml(id) {
   const section = html.match(new RegExp(`<section [^>]*id="${ id }"[^>]*>(.*?)</section>`, "su"))?.[1];

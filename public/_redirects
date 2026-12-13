@@ -1,1 +1,4 @@
 # https://developers.cloudflare.com/pages/platform/redirects/
+
+# Serve the original when local Wrangler handles a Cloudflare Images URL.
+/cdn-cgi/image/:options/assets/:image /assets/:image 200

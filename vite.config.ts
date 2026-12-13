@@ -7,6 +7,7 @@ import { qwikVite } from "@builder.io/qwik/optimizer";
 import { qwikCity } from "@builder.io/qwik-city/vite";
 import { partytownVite } from "@qwik.dev/partytown/utils";
 import tailwindcss from "@tailwindcss/vite";
+import { fontless } from "fontless";
 import { type UserConfig, defineConfig } from "vite";
 import pkg from "./package.json" with { type: "json" };
 
@@ -44,8 +45,30 @@ export default defineConfig((): UserConfig => ({
   },
   plugins: [
     qwikCity(),
-    qwikVite(),
+    // Let the browser request only the font subsets used by the page.
+    qwikVite({ disableFontPreload: true }),
     tailwindcss(),
+    fontless({
+      provider    : "google",
+      throwOnError: true,
+      defaults    : { styles: ["normal"] },
+      // Preserve the CSS fallback stacks and always use the bundled versions of the fonts.
+      experimental: { disableLocalFallbacks: true },
+      families    : [
+        {
+          name     : "Inter",
+          provider : "google",
+          weights  : ["300", "400", "500", "600"],
+          fallbacks: [],
+        },
+        {
+          name     : "JetBrains Mono",
+          provider : "google",
+          weights  : ["300", "400", "500", "600", "700"],
+          fallbacks: [],
+        },
+      ],
+    }),
     partytownVite({ dest: join(import.meta.dirname, "dist", "~partytown") }),
   ],
 

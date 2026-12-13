@@ -10,6 +10,28 @@ function destinations(markup) {
 const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 const links = destinations(html);
 
+test("the homepage preloads the room background and serves fonts on demand from local assets", async () => {
+  const stylesheet = html.match(/<link [^>]*rel="stylesheet"[^>]*href="([^"]+)"/u)?.[1];
+  assert.ok(stylesheet);
+  const css = await readFile(new URL(`../dist${ stylesheet }`, import.meta.url), "utf8");
+  assert.ok(!/fonts\.(?:googleapis|gstatic)\.com/u.test(html + css));
+
+  const preloads = html.match(/<link [^>]*rel="preload"[^>]*>/gu) ?? [];
+  const images = preloads.filter(link => link.includes('as="image"'));
+  assert.equal(images.length, 1);
+  assert.match(images[0], /fetchpriority="high"/iu);
+  const room = images[0].match(/href="([^"]+-room\.webp)"/u)?.[1];
+  assert.ok(room && css.includes(room));
+
+  assert.ok(!preloads.some(link => link.includes('as="font"')));
+  const faces = css.match(/@font-face\s*\{[^}]*\}/gu) ?? [];
+  for (const family of ["Inter", "JetBrains Mono"]) assert.ok(faces.some(face => face.includes(family)), family);
+  for (const face of faces) {
+    assert.match(face, /src:\s*url\(["']?\/assets\/[^)]+\.woff2/u);
+    assert.match(face, /font-display:\s*swap/u);
+  }
+});
+
 function sectionHtml(id) {
   const section = html.match(new RegExp(`<section [^>]*id="${ id }"[^>]*>(.*?)</section>`, "su"))?.[1];
   assert.ok(section, `Missing homepage section #${ id }`);

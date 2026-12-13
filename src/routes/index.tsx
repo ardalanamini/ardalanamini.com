@@ -1,10 +1,19 @@
 import type { DocumentHead } from "@builder.io/qwik-city";
+import room from "~/components/study/room.webp";
 import { PROFILE } from "~/content/home";
 
 export { Study as default } from "~/components/study/study";
 
+const roomPreload = {
+  rel          : "preload",
+  as           : "image",
+  href         : room,
+  fetchPriority: "high",
+};
+
 export const head: DocumentHead = {
   title: PROFILE.name,
+  links: [roomPreload],
   meta : [
     {
       name   : "description",

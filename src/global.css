@@ -21,8 +21,7 @@
   --shadow-key: inset 0 4px #ffe096, inset 0 -4px #e58623, 0 4px #2d1c10;
   --background-image-room: url("./components/study/room.webp");
   --background-image-printer: url("./components/resume/printer.webp");
-  --sunset-gradient: linear-gradient(var(--color-paper), transparent 37%);
-  --background-image-sunset: var(--sunset-gradient), url("./components/contact/sunset.webp");
+  --background-image-sunset: url("./components/contact/sunset.webp");
   --background-image-guide: url("./components/tech-stack/guide.webp");
   --background-image-tools: url("./components/tech-stack/books-and-tools.webp");
 }
@@ -110,6 +109,12 @@
     @apply absolute top-full left-1/2 h-[11px] w-4 -translate-x-1/2 bg-inherit content-[''];
     clip-path: polygon(0 0, 100% 0, 100% 35%, 75% 35%, 75% 70%, 60% 70%, 60% 100%, 40% 100%, 40% 70%, 25% 70%, 25% 35%, 0 35%);
   }
+}
+
+/* Only clip the room. Its labels, focus rings and steam can extend beyond the outline. */
+@utility room-art {
+  @apply absolute inset-0 -z-1 bg-room bg-size-[100%_100%] bg-center bg-no-repeat;
+  mask: url("./components/study/room-outline.svg") center / 100% 100% no-repeat;
 }
 
 @utility room-link {

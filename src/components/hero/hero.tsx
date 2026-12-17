@@ -51,10 +51,12 @@ export const Hero = component$(() => (
 
     <nav
       aria-label="Explore my study"
-      class="study-map group/room relative aspect-3/2 bg-paper bg-room bg-contain bg-center bg-no-repeat
-        bg-blend-multiply stacked:w-[min(100%,600px)] phone:w-[104%] [--projects-y:37%] steam sleeping-cat
+      class="study-map group/room relative isolate aspect-3/2 stacked:w-[min(100%,600px)] phone:w-[104%]
+        [--projects-y:37%] steam sleeping-cat
         before:bottom-[45.5%] before:left-[35.5%] before:w-[2.3%] before:bg-[#fff3c3]"
     >
+      <span aria-hidden="true" class="room-art" />
+
       <a class="room-link top-(--projects-y) left-[37%] phone:left-[30%]" href="#projects">
         {SECTIONS.projects.title}
       </a>

@@ -90,8 +90,7 @@ export function illustrationHead(hostname: string): DocumentHeadValue {
       }));
 
       const options = candidates.map(({ url, density }) => `url(${ url }) ${ density }`).join(",");
-      const gradient = name === "sunset" ? "var(--sunset-gradient)," : "";
-      styles.push(`@media ${ media }{.study{--background-image-${ name }:${ gradient }image-set(${ options })}}`);
+      styles.push(`@media ${ media }{.study{--background-image-${ name }:image-set(${ options })}}`);
 
       if (name === "room") {
         links.push({

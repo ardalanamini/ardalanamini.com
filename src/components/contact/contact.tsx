@@ -26,8 +26,10 @@ export const Contact = component$(() => (
 
     <nav
       aria-label="Find me online"
-      class="sunset relative mt-[clamp(-104px,-6vw,-42px)] h-[clamp(280px,min(33vw,48svh),620px)] bg-sunset
-        bg-cover bg-position-[center_55%] compact:h-[calc(350px+env(safe-area-inset-bottom))]"
+      class="sunset relative isolate mt-[clamp(-104px,-6vw,-42px)] h-[clamp(280px,min(33vw,48svh),620px)]
+        compact:h-[calc(350px+env(safe-area-inset-bottom))] before:absolute before:inset-0 before:-z-1
+        before:bg-sunset before:bg-cover before:bg-position-[center_55%]
+        before:mask-[linear-gradient(transparent,#0002_9%,black_40%)]"
     >
       <SocialLinks sunset />
     </nav>
